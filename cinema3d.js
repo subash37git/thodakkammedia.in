@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════
-   THODAKKAM MEDIA — Zero-Dependency Real-Time 3D Cinema Canvas Engine
+   THOODAKKAM MEDIA — Zero-Dependency Real-Time 3D Cinema Canvas Engine
    Procedural 3D projection: rotating filmstrip torus, aperture iris,
    volumetric tungsten projector cones, bokeh dust, and 5 bespoke 3D
    service dioramas. Respects prefers-reduced-motion & pause toggle.

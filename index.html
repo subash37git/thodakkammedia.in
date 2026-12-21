@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thodakkam Media — Every Story Has a Beginning</title>
-  <meta name="description" content="Thodakkam Media is your one-stop creative hub for cinema-quality shoots, documentary films, product photography, grand events, and targeted digital marketing." />
+  <title>Thoodakkam Media — Every Story Has a Beginning</title>
+  <meta name="description" content="Thoodakkam Media offers cinema-quality shoots, documentary films, product photography, event coverage and digital marketing in one creative team." />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
 
   <!-- Editorial Serif + Clean Geometric UI Fonts -->
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle atmospheric cinema film grain overlay -->
+  <!-- Subtle atmospheric cinema film grain overlay (hidden automatically in Lite / no-3D mode) -->
   <div class="film-grain" aria-hidden="true"></div>
 
   <!-- Accessible skip link -->
@@ -24,26 +24,28 @@
   <!-- Sticky Minimal Navigation Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#top" class="brand-mark" aria-label="Thodakkam Media Home">
-        <img src="assets/tm-crest.webp?v=2" alt="TM" class="brand-crest" width="38" height="38" />
-        <span class="brand-wordmark">THODAKKAM <span>MEDIA</span></span>
+      <a href="#top" class="brand-mark" aria-label="Thoodakkam Media Home">
+        <img src="assets/tm-crest.webp?v=2" alt="Thoodakkam Media film reel crest emblem" class="brand-crest" width="40" height="40" />
+        <span class="brand-wordmark">THOODAKKAM <span>MEDIA</span></span>
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
         <a href="#services" class="nav-link">Services</a>
-        <a href="#deck" class="nav-link">Brand Reel</a>
-        <a href="#process" class="nav-link">How It Works</a>
-        <a href="#planner" class="nav-link">Shoot Planner</a>
+        <a href="#work" class="nav-link">Our Work</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#faq" class="nav-link">FAQ</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="motion-toggle" id="motionToggle" aria-pressed="false" title="Toggle 3D ambient motion">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <button type="button" class="motion-toggle" id="motionToggle" aria-pressed="false" title="Toggle 3D ambient motion and lite mode">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
             <circle cx="12" cy="12" r="9"></circle>
-            <polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none" class="motion-icon-play"></polygon>
+            <rect x="9" y="8.5" width="2.2" height="7" fill="currentColor" stroke="none" class="icon-pause-bars"></rect>
+            <rect x="12.8" y="8.5" width="2.2" height="7" fill="currentColor" stroke="none" class="icon-pause-bars"></rect>
+            <polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none" class="icon-play-tri"></polygon>
           </svg>
-          <span class="sr-only">Pause ambient motion</span>
+          <span class="motion-toggle-label" id="motionToggleLabel">Pause motion</span>
         </button>
         <a href="#contact" class="btn btn-gold btn-sm">Book a Shoot</a>
         <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
@@ -56,23 +58,23 @@
 
   <main id="top">
     <!-- ══════════════ HERO — 3D CINEMATIC OPENING STAGE ══════════════ -->
-    <section class="hero" aria-label="Thodakkam Media Hero">
-      <!-- Real-time 3D procedural cinema canvas (projector beams, rotating 3D film reel, aperture iris, dust bokeh) -->
+    <section class="hero" aria-label="Thoodakkam Media Hero">
+      <!-- Real-time 3D procedural cinema canvas (hidden in Lite / no-3D fallback mode) -->
       <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-vignette" aria-hidden="true"></div>
 
       <div class="container hero-content">
         <div class="hero-eyebrow-row">
-          <span class="eyebrow">THODAKKAM MEDIA</span>
+          <span class="eyebrow">THOODAKKAM MEDIA</span>
           <span class="eyebrow-muted">SERVICES &amp; PRODUCTION</span>
         </div>
 
-        <!-- Official metallic TM lockup with interactive 3D depth parallax -->
+        <!-- Official transparent 3D metallic emblem -->
         <div class="hero-logo-stage" id="heroLogoStage">
           <div class="hero-logo-aura" aria-hidden="true"></div>
           <img
             src="assets/tm-lockup.webp?v=2"
-            alt="Thodakkam Media — Every story has a beginning"
+            alt="Thoodakkam Media metallic film-reel emblem — Every story has a beginning"
             class="hero-lockup"
             width="1200"
             height="687"
@@ -81,24 +83,23 @@
         </div>
 
         <h1 class="hero-title">
-          Every story has<br />
-          a <span class="gold-word">beginning.</span>
+          Every story has a <span class="gold-word">beginning.</span><br />
+          Begin with us.
         </h1>
 
         <p class="hero-subtitle">
-          Cinema shoots · Documentaries · Photography · Events · Digital marketing.<br class="hide-mobile" />
-          One creative hub turning your vision into unforgettable stories that grow your brand.
+          Vanakkam! Cinema shoots, documentaries, photography, events and digital marketing, all from one creative team.
         </p>
 
         <div class="hero-cta-group">
-          <a href="#services" class="btn btn-gold btn-lg" id="heroExploreBtn">
-            Explore Our 5 Services
+          <a href="#contact" class="btn btn-gold btn-lg" id="heroBookBtn">
+            Book a Shoot
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M5 12h14M13 5l7 7-7 7"></path>
             </svg>
           </a>
           <a href="#planner" class="btn btn-outline btn-lg" id="heroPlanBtn">
-            Quick Shoot Planner
+            Plan Your Shoot
           </a>
         </div>
 
@@ -134,7 +135,7 @@
               Everything your story<br />needs to <span class="gold-word">shine.</span>
             </h2>
             <p class="section-desc">
-              Orbit through our 3D showcase stage or switch to Grid View to compare all five services side by side. Tap any service to see deliverables and book in seconds.
+              Explore all five services in our 3D showcase stage or switch to Grid View to compare them side by side. Every card shows what&rsquo;s included and typical turnaround at a glance.
             </p>
           </div>
 
@@ -159,7 +160,6 @@
             </div>
           </div>
 
-          <!-- Stage Navigation Bar (faithful to carousel bottom chrome) -->
           <div class="stage-footer">
             <div class="progress-dashes" id="stageDashes" aria-hidden="true"></div>
             <div class="stage-nav-buttons">
@@ -179,10 +179,43 @@
           </div>
         </div>
 
-        <!-- Clean Side-by-Side Grid View (hidden by default, toggleable anytime) -->
+        <!-- Clean Side-by-Side Grid View (default fallback in Lite / no-3D mode) -->
         <div class="services-grid hidden" id="servicesGrid" aria-label="All five services overview">
           <!-- Populated dynamically by app.js -->
         </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ OUR WORK — 6 SAMPLE FRAMES GALLERY ══════════════ -->
+    <section class="section work-section" id="work" aria-labelledby="workHeading">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="eyebrow">OUR WORK · SAMPLE SHOWCASE</span>
+            <h2 id="workHeading" class="section-title">
+              Visual mood &amp; <span class="gold-word">sample work.</span>
+            </h2>
+            <p class="section-desc">
+              Six sample frames showcasing our lighting, composition and storytelling approach across cinema shoots, documentaries, product photography, events and digital campaigns.
+            </p>
+          </div>
+          <div class="work-filters" id="workFilters" role="tablist" aria-label="Filter sample work by category">
+            <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-pill" data-filter="cinema" role="tab" aria-selected="false">Cinema</button>
+            <button type="button" class="filter-pill" data-filter="documentary" role="tab" aria-selected="false">Documentary</button>
+            <button type="button" class="filter-pill" data-filter="product" role="tab" aria-selected="false">Product</button>
+            <button type="button" class="filter-pill" data-filter="events" role="tab" aria-selected="false">Events</button>
+            <button type="button" class="filter-pill" data-filter="marketing" role="tab" aria-selected="false">Marketing</button>
+          </div>
+        </div>
+
+        <div class="work-grid" id="workGrid" aria-label="Sample work gallery">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <p class="work-disclaimer">
+          All frames above are clearly labelled as <strong>Sample work</strong> concept previews — real client projects will be added here as shoots are released with client permission.
+        </p>
       </div>
     </section>
 
@@ -193,7 +226,7 @@
           <div class="hub-media">
             <img
               src="assets/brand-hub-banner.webp"
-              alt="Thodakkam Media — Brand growth-ku one-stop hub featuring Grand Events, Cinema Shoots, Product Shoots, and Digital Marketing"
+              alt="Thoodakkam Media banner — Brand growth-ku oru one-stop hub featuring Grand Events, Cinema Shoots, Product Shoots and Digital Marketing"
               class="hub-banner-img"
               width="1920"
               height="1080"
@@ -205,10 +238,10 @@
           <div class="hub-content">
             <span class="eyebrow">ONE STUDIO · ZERO HASSLE</span>
             <h2 id="hubHeading" class="section-title hub-title">
-              Brand growth-ku<br /><span class="gold-word">one-stop hub.</span>
+              Brand growth-ku oru<br /><span class="gold-word">one-stop hub.</span>
             </h2>
             <p class="section-desc">
-              Instead of juggling separate photographers, editors, event crews, and ad agencies, you get one dedicated creative team aligned on your story from day one.
+              Instead of juggling separate photographers, editors, event crews and ad agencies, you get one dedicated creative team aligned on your story from day one.
             </p>
 
             <div class="hub-pillars">
@@ -216,21 +249,21 @@
                 <span class="pillar-num">01</span>
                 <div>
                   <strong>Consistent Cinema Look</strong>
-                  <p>Cohesive lighting, color, and story across every film, photo, and ad.</p>
+                  <p>Cohesive lighting, colour and story across every film, photo and ad.</p>
                 </div>
               </div>
               <div class="hub-pillar">
                 <span class="pillar-num">02</span>
                 <div>
                   <strong>Easy Clear Communication</strong>
-                  <p>Simple milestones, transparent quotes, and friendly updates — no confusing jargon.</p>
+                  <p>Simple milestones, transparent quotes and friendly updates — no confusing jargon.</p>
                 </div>
               </div>
               <div class="hub-pillar">
                 <span class="pillar-num">03</span>
                 <div>
                   <strong>End-to-End Delivery</strong>
-                  <p>From concept and script to shoot day, editing, and targeted digital launch.</p>
+                  <p>From concept and script to shoot day, editing and targeted digital launch.</p>
                 </div>
               </div>
             </div>
@@ -246,9 +279,49 @@
       </div>
     </section>
 
-    <!-- ══════════════ INTERACTIVE 3D CAMPAIGN DECK (REFERENCE CAROUSELS) ══════════════ -->
-    <section class="section deck-section" id="deck" aria-labelledby="deckHeading">
+    <!-- ══════════════ ABOUT / FOUNDER SECTION ══════════════ -->
+    <section class="section about-section" id="about" aria-labelledby="aboutHeading">
       <div class="spotlight-corner spotlight-bl" aria-hidden="true"></div>
+      <div class="container">
+        <div class="about-frame">
+          <div class="about-portrait-wrap">
+            <!-- Replace assets/founder-portrait.webp with a newer studio portrait anytime -->
+            <img
+              src="assets/founder-portrait.webp"
+              alt="Founder of Thoodakkam Media smiling in a dark studio backdrop with warm golden rim light"
+              class="about-portrait"
+              width="640"
+              height="832"
+              loading="eager"
+            />
+          </div>
+          <div class="about-copy">
+            <span class="eyebrow">ABOUT · THE STORY BEHIND US</span>
+            <h2 id="aboutHeading" class="section-title">
+              Every brand deserves to be <span class="gold-word">remembered.</span>
+            </h2>
+            <blockquote class="founder-quote">
+              &ldquo;We started Thoodakkam Media because we love turning ordinary moments into stories, and seeing the smile when a brand sees its story on screen.&rdquo;
+            </blockquote>
+            <div class="founder-meta">
+              <!-- Replace with your founder name -->
+              <strong id="founderName">Founder &amp; Creative Director</strong>
+              <span>Thoodakkam Media</span>
+            </div>
+            <p class="about-note">
+              Whether it is your very first product shoot, a family milestone, or a full commercial launch, our team works closely with you so the process stays relaxed, transparent and genuinely fun.
+            </p>
+            <div class="about-actions">
+              <a href="#contact" class="btn btn-gold">Book a Shoot</a>
+              <a href="#planner" class="btn btn-outline">Plan Your Shoot</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ INTERACTIVE 7-FRAME BRAND CAROUSEL DECK ══════════════ -->
+    <section class="section deck-section" id="deck" aria-labelledby="deckHeading">
       <div class="container">
         <div class="section-header-center">
           <span class="eyebrow">SIGNATURE IDENTITY SERIES</span>
@@ -256,7 +329,7 @@
             Our brand story in <span class="gold-word">7 frames.</span>
           </h2>
           <p class="section-desc">
-            Tap any frame in our interactive 3D film deck to bring it forward, or click to inspect it full screen.
+            Tap any frame in our interactive brand deck to bring it forward, or click the centre frame to open it full screen.
           </p>
         </div>
 
@@ -272,7 +345,7 @@
           </button>
           <div class="deck-caption" id="deckCaption">
             <strong id="deckTitle">01 · Cover — Every story has a beginning</strong>
-            <span id="deckSub">Thodakkam Media Official Brand Carousel</span>
+            <span id="deckSub">Thoodakkam Media Official Brand Carousel</span>
           </div>
           <button type="button" class="circle-nav-btn" id="deckNextBtn" aria-label="Next frame">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -302,22 +375,22 @@
             <article class="process-step">
               <span class="step-index">STEP 01</span>
               <h3 class="step-title">Share your idea</h3>
-              <p class="step-text">Tell us what you are launching, celebrating, or growing. Even a quick one-line message is a great start.</p>
+              <p class="step-text">Tell us what you are launching, celebrating or growing. Even a quick one-line message is a great start.</p>
             </article>
             <article class="process-step">
               <span class="step-index">STEP 02</span>
               <h3 class="step-title">Concept &amp; clear plan</h3>
-              <p class="step-text">We send a tailored creative plan, shoot schedule, and transparent quote — zero hidden surprises.</p>
+              <p class="step-text">We send a tailored creative plan, shoot schedule and transparent quote — zero hidden surprises.</p>
             </article>
             <article class="process-step">
               <span class="step-index">STEP 03</span>
               <h3 class="step-title">Cinema shoot &amp; edit</h3>
-              <p class="step-text">Our crew handles cameras, lighting, direction, color grading, and crisp editing end to end.</p>
+              <p class="step-text">Our crew handles cameras, lighting, direction, colour grading and crisp editing end to end.</p>
             </article>
             <article class="process-step">
               <span class="step-index">STEP 04</span>
               <h3 class="step-title">Release &amp; grow</h3>
-              <p class="step-text">Receive ready-to-post masterpieces and optional targeted campaigns to reach your exact audience.</p>
+              <p class="step-text">Receive ready-to-post deliverables and optional targeted campaigns to reach your exact audience.</p>
             </article>
           </div>
         </div>
@@ -334,7 +407,7 @@
               Build your custom <span class="gold-word">shoot brief.</span>
             </h2>
             <p class="section-desc">
-              Not sure where to start? Pick what you need and we will instantly assemble a clean project brief you can send right to our team.
+              Not sure where to start? Pick what you need and we will instantly assemble a clean brief you can send straight to our team.
             </p>
           </div>
         </div>
@@ -385,7 +458,7 @@
             </div>
 
             <h3 class="summary-heading" id="summaryTitle">Focused Brand Production</h3>
-            <p class="summary-meta" id="summaryTurnaround">Typical delivery: 5–7 working days after shoot</p>
+            <p class="summary-meta" id="summaryTurnaround">Turnaround: discussed after the brief</p>
 
             <div class="summary-divider"></div>
 
@@ -408,18 +481,75 @@
       </div>
     </section>
 
-    <!-- ══════════════ FINAL CTA & BOOKING STAGE ("VANAKKAM!") ══════════════ -->
+    <!-- ══════════════ FAQ — CLEAR ANSWERS FOR CUSTOMERS ══════════════ -->
+    <section class="section faq-section" id="faq" aria-labelledby="faqHeading">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="eyebrow">FREQUENTLY ASKED</span>
+          <h2 id="faqHeading" class="section-title">
+            Quick answers before we <span class="gold-word">roll.</span>
+          </h2>
+          <p class="section-desc">
+            No guesswork. Here is how shoots, travel, preparation and payments usually work with Thoodakkam Media.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>How long does a shoot take?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>A focused product shoot or short brand teaser usually takes half a day to one full day on set. Documentaries, multi-location brand films and grand events can span one to three days depending on the story and schedule. Editing turnaround is shared clearly in your quote before we start.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Do you work outside my city?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes — we travel for outstation brand shoots, documentaries and grand events. Share your location and dates in the inquiry form and we will confirm crew availability along with clear travel and stay details in the quote.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>What do I need to prepare?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>You do not need a finished script or storyboard! Just bring your idea, a rough goal (what you want viewers to feel or do), and any products, outfits, venue details or reference links you like. We help plan the concept, shot list and shoot-day schedule with you.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How does payment work?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Once you approve the quote, a small booking advance locks your shoot date and crew. The remaining balance is split clearly around shoot completion and final delivery — every milestone is written out upfront so there are zero hidden surprises.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ CLOSING CALL TO ACTION & CONTACT STAGE ══════════════ -->
     <section class="section contact-section" id="contact" aria-labelledby="contactHeading">
       <div class="spotlight-center" aria-hidden="true"></div>
       <div class="container">
         <div class="contact-frame">
           <div class="contact-frame-top">
-            <span class="eyebrow">THODAKKAM MEDIA</span>
+            <span class="eyebrow">THOODAKKAM MEDIA</span>
             <span class="eyebrow-muted">START</span>
           </div>
 
           <div class="contact-grid">
-            <!-- Left Column: Faithful Carousel 7 Invitation -->
+            <!-- Left Column: Closing Call to Action & Direct Channels -->
             <div class="contact-intro">
               <span class="vanakkam">VANAKKAM!</span>
               <h2 id="contactHeading" class="contact-title">
@@ -430,10 +560,18 @@
                 Every story has a beginning.<br />
                 <strong>Begin with us.</strong>
               </p>
-              <p class="contact-sub">
-                Send us a message to book your shoot — we usually reply promptly with ideas, availability, and next steps.
-              </p>
 
+              <div class="closing-cta-row">
+                <a href="#clientName" class="btn btn-gold" id="closingBookBtn">Book a Shoot</a>
+                <button type="button" class="btn btn-outline" id="whatsappCtaBtn">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                  WhatsApp us
+                </button>
+              </div>
+
+              <!-- Studio Contact Details Block -->
               <div class="direct-actions">
                 <a class="direct-card" href="mailto:thodakkammedia@gmail.com" id="directEmailLink">
                   <span class="direct-icon" aria-hidden="true">
@@ -447,19 +585,31 @@
                     <span>Email us directly with your shoot idea</span>
                   </div>
                 </a>
-                <button type="button" class="direct-card" id="copyDmBtn">
-                  <span class="direct-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                    </svg>
-                  </span>
-                  <div>
-                    <strong>Quick DM &ldquo;GROW&rdquo;</strong>
-                    <span>Copy ready-to-send Instagram / WhatsApp intro</span>
+
+                <div class="studio-info-grid" aria-label="Studio contact details">
+                  <div class="studio-info-item">
+                    <span class="info-label">Phone / WhatsApp</span>
+                    <strong id="studioPhoneDisplay">Via inquiry form or email</strong>
                   </div>
-                </button>
+                  <div class="studio-info-item">
+                    <span class="info-label">City / Service Area</span>
+                    <strong id="studioAreaDisplay">On-location &amp; studio shoots</strong>
+                  </div>
+                  <div class="studio-info-item">
+                    <span class="info-label">Working Hours</span>
+                    <strong id="studioHoursDisplay">Mon – Sat · 9:30 AM – 7:00 PM IST</strong>
+                  </div>
+                  <div class="studio-info-item">
+                    <span class="info-label">Social Channels</span>
+                    <div class="social-pill-row" id="socialLinksRow">
+                      <button type="button" class="social-pill" id="igQuickBtn">Instagram</button>
+                      <button type="button" class="social-pill" id="fbQuickBtn">Facebook</button>
+                    </div>
+                  </div>
+                </div>
+
                 <div class="direct-hint">
-                  Every inquiry sent via the form goes directly to our inbox and generates a Premiere Shoot Ticket.
+                  Every form inquiry goes straight to our inbox and creates a <strong>Premiere Inquiry Pass</strong> you can save or copy.
                 </div>
               </div>
             </div>
@@ -468,7 +618,7 @@
             <div class="contact-form-wrap">
               <form id="bookingForm" class="booking-form" action="https://formsubmit.co/thodakkammedia@gmail.com" method="POST" novalidate>
                 <!-- FormSubmit configuration & spam honeypot -->
-                <input type="hidden" name="_subject" id="formSubject" value="New Shoot Inquiry — Thodakkam Media" />
+                <input type="hidden" name="_subject" id="formSubject" value="New Shoot Inquiry — Thoodakkam Media" />
                 <input type="hidden" name="_template" value="table" />
                 <input type="hidden" name="_captcha" value="false" />
                 <input type="text" name="_honey" id="formHoney" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -510,14 +660,14 @@
                 <p class="form-error" id="formError" role="alert" hidden></p>
 
                 <button type="submit" class="btn btn-gold btn-lg btn-full" id="submitBookingBtn">
-                  Contact us today
+                  Book a Shoot
                 </button>
                 <p class="form-caption">
                   Inquiries are emailed directly to <strong>thodakkammedia@gmail.com</strong> via FormSubmit and create your Premiere Inquiry Pass.
                 </p>
               </form>
 
-              <!-- Generated Premiere Booking Pass Ticket -->
+              <!-- Generated Premiere Inquiry Pass -->
               <div class="ticket-pass hidden" id="ticketPass" aria-live="polite">
                 <div class="ticket-header">
                   <span class="eyebrow">PREMIERE INQUIRY PASS</span>
@@ -525,7 +675,7 @@
                 </div>
                 <p class="ticket-status" id="ticketStatus"></p>
                 <h3 class="ticket-title">Thank you, <span id="ticketName">Friend</span>!</h3>
-                <p class="ticket-sub" id="ticketSub">Your inquiry has been sent to Thodakkam Media.</p>
+                <p class="ticket-sub" id="ticketSub">Your inquiry has been sent to Thoodakkam Media.</p>
                 <div class="ticket-details" id="ticketDetails"></div>
                 <div class="ticket-actions">
                   <button type="button" class="btn btn-gold" id="copyTicketBtn">Copy Full Brief</button>
@@ -557,21 +707,22 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/tm-crest.webp?v=2" alt="TM" class="brand-crest" width="36" height="36" />
+        <img src="assets/tm-crest.webp?v=2" alt="Thoodakkam Media crest emblem" class="brand-crest" width="36" height="36" />
         <div>
-          <strong class="brand-wordmark">THODAKKAM <span>MEDIA</span></strong>
-          <p>Every story has a beginning.</p>
+          <strong class="brand-wordmark">THOODAKKAM <span>MEDIA</span></strong>
+          <p>Every story has a beginning. Begin with us.</p>
         </div>
       </div>
       <div class="footer-links">
         <a href="#services">Services</a>
-        <a href="#deck">Brand Reel</a>
-        <a href="#process">How It Works</a>
+        <a href="#work">Our Work</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
         <a href="#planner">Planner</a>
         <a href="#contact">Contact</a>
         <a href="mailto:thodakkammedia@gmail.com">Email</a>
       </div>
-      <p class="footer-copy">&copy; 2026 Thodakkam Media. Crafted for unforgettable storytelling.</p>
+      <p class="footer-copy">&copy; 2026 Thoodakkam Media. Crafted for unforgettable storytelling.</p>
     </div>
   </footer>
 
@@ -584,6 +735,10 @@
         </svg>
       </button>
       <div class="modal-top">
+        <div class="modal-hero-media">
+          <img id="modalHeroImg" src="" alt="" width="960" height="540" />
+          <span class="sample-tag">Sample look</span>
+        </div>
         <span class="eyebrow" id="modalNum">01 / 05</span>
         <h3 class="modal-title" id="modalTitle">Cinema-quality shoots</h3>
         <p class="modal-tagline" id="modalTagline"></p>
@@ -597,19 +752,19 @@
           <h4>Ideal For</h4>
           <div id="modalIdealFor" class="tag-list"></div>
           <div class="modal-meta-box">
-            <div><span>Typical Turnaround</span><strong id="modalTurnaround"></strong></div>
             <div><span>Production Style</span><strong id="modalStyle"></strong></div>
+            <div><span>Turnaround</span><strong id="modalTurnaround"></strong></div>
           </div>
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-gold" id="modalBookBtn">Book This Service</button>
+        <button type="button" class="btn btn-gold" id="modalBookBtn">Book a Shoot</button>
         <button type="button" class="btn btn-outline" id="modalDismissBtn">Back to Services</button>
       </div>
     </div>
   </div>
 
-  <!-- Fullscreen Brand Card Lightbox -->
+  <!-- Fullscreen Brand Deck / Sample Work Lightbox -->
   <div class="modal-backdrop hidden" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
     <div class="lightbox-panel">
       <button type="button" class="modal-close" id="lightboxCloseBtn" aria-label="Close fullscreen preview">
