@@ -24,9 +24,9 @@
   <!-- Sticky Minimal Navigation Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#top" class="brand-mark" aria-label="Thoodakkam Media Home">
-        <img src="assets/tm-crest.webp?v=2" alt="Thoodakkam Media film reel crest emblem" class="brand-crest" width="40" height="40" />
-        <span class="brand-wordmark">THOODAKKAM <span>MEDIA</span></span>
+      <a href="#top" class="brand-mark" aria-label="Thodakkam Media Home">
+        <img src="assets/tm-crest.webp?v=2" alt="Thodakkam Media film reel crest emblem" class="brand-crest" width="40" height="40" />
+        <span class="brand-wordmark">THODAKKAM <span>MEDIA</span></span>
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
@@ -65,7 +65,7 @@
 
       <div class="container hero-content">
         <div class="hero-eyebrow-row">
-          <span class="eyebrow">THOODAKKAM MEDIA</span>
+          <span class="eyebrow">THODAKKAM MEDIA</span>
           <span class="eyebrow-muted">SERVICES &amp; PRODUCTION</span>
         </div>
 
@@ -124,7 +124,7 @@
       </div>
     </section>
 
-    <!-- ══════════════ SERVICES — INTERACTIVE 3D STAGE & GRID ══════════════ -->
+    <!-- ══════════════ SERVICES — CLEAN VIDEO CARD GRID ══════════════ -->
     <section class="section services-section" id="services" aria-labelledby="servicesHeading">
       <div class="spotlight-corner spotlight-tr" aria-hidden="true"></div>
       <div class="container">
@@ -135,52 +135,18 @@
               Everything your story<br />needs to <span class="gold-word">shine.</span>
             </h2>
             <p class="section-desc">
-              Explore all five services in our 3D showcase stage or switch to Grid View to compare them side by side. Every card shows what&rsquo;s included and typical turnaround at a glance.
+              Explore all five services side by side with looping sample preview reels. Every card clearly shows what&rsquo;s included and typical turnaround at a glance.
             </p>
-          </div>
-
-          <div class="services-controls">
-            <div class="view-toggle" role="group" aria-label="Service layout view">
-              <button type="button" class="view-btn active" id="viewStageBtn" aria-pressed="true">3D Stage</button>
-              <button type="button" class="view-btn" id="viewGridBtn" aria-pressed="false">All 5 Grid</button>
-            </div>
           </div>
         </div>
 
-        <!-- Numbered Quick-Jump Service Tabs (01–05) -->
-        <div class="service-tabs" id="serviceTabs" role="tablist" aria-label="Select a service">
+        <!-- Numbered Quick-Jump Service Pills (01–05) -->
+        <div class="service-tabs" id="serviceTabs" aria-label="Jump to a service">
           <!-- Populated dynamically by app.js -->
         </div>
 
-        <!-- 3D Perspective Stage Carousel -->
-        <div class="stage-wrapper" id="stageWrapper">
-          <div class="stage-viewport" id="stageViewport" tabindex="0" aria-label="3D Service Carousel Stage. Use left and right arrow keys to navigate.">
-            <div class="stage-track" id="stageTrack">
-              <!-- 5 Interactive 3D Service Cards populated by app.js -->
-            </div>
-          </div>
-
-          <div class="stage-footer">
-            <div class="progress-dashes" id="stageDashes" aria-hidden="true"></div>
-            <div class="stage-nav-buttons">
-              <button type="button" class="circle-nav-btn" id="stagePrevBtn" aria-label="Previous service">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M19 12H5M11 18l-6-6 6-6"></path>
-                </svg>
-              </button>
-              <span class="stage-counter" id="stageCounter">01 / 05</span>
-              <button type="button" class="circle-nav-btn" id="stageNextBtn" aria-label="Next service">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M5 12h14M13 6l6 6-6 6"></path>
-                </svg>
-              </button>
-            </div>
-            <span class="swipe-hint">DRAG OR SWIPE →</span>
-          </div>
-        </div>
-
-        <!-- Clean Side-by-Side Grid View (default fallback in Lite / no-3D mode) -->
-        <div class="services-grid hidden" id="servicesGrid" aria-label="All five services overview">
+        <!-- Clean Side-by-Side Video Cards Grid (zero 3D stage) -->
+        <div class="services-video-grid" id="servicesVideoGrid" aria-label="All five services with looping video previews">
           <!-- Populated dynamically by app.js -->
         </div>
       </div>
@@ -544,7 +510,7 @@
       <div class="container">
         <div class="contact-frame">
           <div class="contact-frame-top">
-            <span class="eyebrow">THOODAKKAM MEDIA</span>
+            <span class="eyebrow">THODAKKAM MEDIA</span>
             <span class="eyebrow-muted">START</span>
           </div>
 
@@ -707,9 +673,9 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/tm-crest.webp?v=2" alt="Thoodakkam Media crest emblem" class="brand-crest" width="36" height="36" />
+        <img src="assets/tm-crest.webp?v=2" alt="Thodakkam Media crest emblem" class="brand-crest" width="36" height="36" />
         <div>
-          <strong class="brand-wordmark">THOODAKKAM <span>MEDIA</span></strong>
+          <strong class="brand-wordmark">THODAKKAM <span>MEDIA</span></strong>
           <p>Every story has a beginning. Begin with us.</p>
         </div>
       </div>
@@ -736,8 +702,8 @@
       </button>
       <div class="modal-top">
         <div class="modal-hero-media">
-          <img id="modalHeroImg" src="" alt="" width="960" height="540" />
-          <span class="sample-tag">Sample look</span>
+          <video id="modalHeroVideo" class="modal-hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/work-01-cinema.webp"></video>
+          <span class="sample-tag">Sample reel</span>
         </div>
         <span class="eyebrow" id="modalNum">01 / 05</span>
         <h3 class="modal-title" id="modalTitle">Cinema-quality shoots</h3>

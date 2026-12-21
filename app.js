@@ -36,6 +36,7 @@
       turnaround: 'Discussed after the brief',
       style: 'Cinematic lighting, smooth camera movement, a filmic colour look',
       image: 'assets/work-01-cinema.webp',
+      video: 'assets/service-01-cinema.mp4',
       imageAlt: 'Cinema camera rig on a dolly track with warm golden backlight inside a moody soundstage',
       includes: [
         'Concept',
@@ -60,6 +61,7 @@
       turnaround: 'Depends on length; agreed in the quote',
       style: 'Real, human and story-led',
       image: 'assets/work-02-documentary.webp',
+      video: 'assets/service-02-documentary.mp4',
       imageAlt: 'South Indian brass lamp artisan working in golden window light inside a heritage workshop',
       includes: [
         'Research',
@@ -84,6 +86,7 @@
       turnaround: 'Typical delivery is 5–7 working days after the shoot',
       style: 'Clean, crisp, true-to-colour',
       image: 'assets/work-03-product.webp',
+      video: 'assets/service-03-product.mp4',
       imageAlt: 'Matte black and amber glass fragrance bottle on dark basalt stone with warm golden rim light',
       includes: [
         'Styling',
@@ -107,6 +110,7 @@
       turnaround: 'Highlight reel first, full gallery after',
       style: 'Candid, energetic, storytelling moments',
       image: 'assets/work-04-events.webp',
+      video: 'assets/service-04-events.mp4',
       imageAlt: 'Grand South Indian wedding reception courtyard illuminated by warm golden chandeliers and fairy lights',
       includes: [
         'Photo and video coverage',
@@ -128,6 +132,7 @@
       turnaround: 'Campaign plan first, then ongoing monthly',
       style: 'Story-led content built for the platform',
       image: 'assets/work-05-marketing.webp',
+      video: 'assets/service-05-marketing.mp4',
       imageAlt: 'Creative studio desk with colour-grading monitor showing warm amber film frames and brass editing dial',
       includes: [
         'Strategy',
@@ -318,39 +323,35 @@
   );
 
   const hero3D = window.Cinema3D.createHeroCinema3D(document.getElementById('heroCanvas'));
-  const sceneManager = window.Cinema3D.createServiceSceneManager();
 
   const motionToggle = document.getElementById('motionToggle');
   const motionToggleLabel = document.getElementById('motionToggleLabel');
   let liteMode = isSlowDevice;
 
+  function syncVideosMotion(isPaused) {
+    document.querySelectorAll('.svc-card-video, .modal-hero-video').forEach((vid) => {
+      if (isPaused) {
+        vid.pause();
+      } else if (vid.getAttribute('src')) {
+        vid.play().catch(() => {});
+      }
+    });
+  }
+
   function applyMotionMode(isLite, announce) {
     liteMode = isLite;
     document.documentElement.classList.toggle('lite-mode', liteMode);
     motionToggle.setAttribute('aria-pressed', String(liteMode));
-    if (motionToggleLabel) motionToggleLabel.textContent = liteMode ? 'Enable 3D' : 'Pause motion';
+    if (motionToggleLabel) motionToggleLabel.textContent = liteMode ? 'Resume motion' : 'Pause motion';
     hero3D.setPaused(liteMode);
-    sceneManager.setPaused(liteMode);
+    syncVideosMotion(liteMode);
 
-    if (liteMode) {
-      // Automatically show clean flat Grid View in Lite Mode for effortless scrolling on slow phones
-      if (servicesGrid && stageWrapper) {
-        stageWrapper.classList.add('hidden');
-        servicesGrid.classList.remove('hidden');
-        if (viewGridBtn && viewStageBtn) {
-          viewGridBtn.classList.add('active');
-          viewGridBtn.setAttribute('aria-pressed', 'true');
-          viewStageBtn.classList.remove('active');
-          viewStageBtn.setAttribute('aria-pressed', 'false');
-        }
-      }
-      if (heroLogoStage) heroLogoStage.style.transform = '';
-    } else {
-      sceneManager.resizeAll();
+    if (liteMode && heroLogoStage) {
+      heroLogoStage.style.transform = '';
     }
 
     if (announce) {
-      showToast(liteMode ? 'Lite mode on — 3D motion paused' : '3D cinematic motion enabled');
+      showToast(liteMode ? 'Motion paused — static previews active' : 'Motion & video previews resumed');
     }
   }
 
@@ -387,35 +388,36 @@
     });
   });
 
-  /* ── Build 5 Service Cards (3D Stage + Grid View) ─────────────────── */
+  /* ── Build 5 Service Video Cards (Clean Flat Grid, Zero 3D Stage) ─── */
   const serviceTabsEl = document.getElementById('serviceTabs');
-  const stageTrack = document.getElementById('stageTrack');
-  const stageDashes = document.getElementById('stageDashes');
-  const stageCounter = document.getElementById('stageCounter');
-  const servicesGrid = document.getElementById('servicesGrid');
-  const stageWrapper = document.getElementById('stageWrapper');
-  const viewStageBtn = document.getElementById('viewStageBtn');
-  const viewGridBtn = document.getElementById('viewGridBtn');
+  const servicesVideoGrid = document.getElementById('servicesVideoGrid');
 
-  let activeServiceIdx = 0;
-
-  function buildServiceCardHTML(s, inStage) {
+  function buildServiceVideoCardHTML(s) {
     return `
-      <span class="card-ghost-num" aria-hidden="true">${s.num}</span>
-      <div class="card-top-bar">
-        <span class="eyebrow">THOODAKKAM MEDIA</span>
-        <span class="eyebrow-muted">${s.num} / 05</span>
+      <div class="svc-video-media">
+        <video
+          class="svc-card-video"
+          src="${s.video}"
+          poster="${s.image}"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label="${escapeHTML(s.fullName)} sample preview reel"
+        ></video>
+        <div class="svc-video-scrim" aria-hidden="true"></div>
+        <span class="svc-video-num">${s.num} / 05</span>
+        <span class="svc-reel-badge" aria-hidden="true"><span class="svc-reel-dot"></span>Sample reel</span>
       </div>
-      <div class="card-scene-wrap">
-        <img class="card-scene-photo" src="${s.image}" alt="${escapeHTML(s.imageAlt)}" loading="eager" width="960" height="540" />
-        <div class="card-scene-scrim" aria-hidden="true"></div>
-        <canvas class="card-scene-canvas" data-scene="${s.id}" ${inStage ? '' : 'data-grid="1"'}></canvas>
-        <span class="card-scene-sample-tag">Sample look</span>
-        <div class="card-icon-circle" aria-hidden="true">${s.icon}</div>
-      </div>
-      <div class="card-body">
-        <p class="card-kicker">${s.kicker}</p>
-        <h3 class="card-title-big">${s.title}</h3>
+      <div class="svc-card-body">
+        <div class="svc-card-title-row">
+          <div>
+            <p class="svc-card-kicker">${s.kicker}</p>
+            <h3 class="svc-card-heading">${s.title}</h3>
+          </div>
+          <div class="svc-card-icon-sm" aria-hidden="true">${s.icon}</div>
+        </div>
         <div class="card-accent-bar" aria-hidden="true"></div>
         <p class="card-desc">${s.description}</p>
         <div class="card-meta-mini">
@@ -438,88 +440,24 @@
     const tab = document.createElement('button');
     tab.type = 'button';
     tab.className = 'service-tab' + (idx === 0 ? ' active' : '');
-    tab.setAttribute('role', 'tab');
-    tab.setAttribute('aria-selected', String(idx === 0));
     tab.innerHTML = `<span class="tab-num">${s.num}</span><span>${s.label}</span>`;
     tab.addEventListener('click', () => {
-      goToService(idx);
-      if (liteMode) {
-        const target = servicesGrid.children[idx];
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      serviceTabsEl.querySelectorAll('.service-tab').forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = document.getElementById(`service-card-${s.id}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.add('pulse-highlight');
+        setTimeout(() => target.classList.remove('pulse-highlight'), 1400);
       }
     });
     serviceTabsEl.appendChild(tab);
 
-    const dash = document.createElement('span');
-    dash.className = 'dash' + (idx === 0 ? ' active' : '');
-    stageDashes.appendChild(dash);
-
-    const card3D = document.createElement('article');
-    card3D.className = 'service-card-3d';
-    card3D.dataset.index = String(idx);
-    card3D.innerHTML = buildServiceCardHTML(s, true);
-    card3D.addEventListener('click', (e) => {
-      if (e.target.closest('button')) return;
-      if (idx !== activeServiceIdx) goToService(idx);
-    });
-    stageTrack.appendChild(card3D);
-    sceneManager.register(card3D.querySelector('canvas'), s.id);
-
-    const gridCard = document.createElement('article');
-    gridCard.className = 'service-card-3d';
-    gridCard.innerHTML = buildServiceCardHTML(s, false);
-    servicesGrid.appendChild(gridCard);
-    sceneManager.register(gridCard.querySelector('canvas'), s.id);
-  });
-
-  function updateStage3D() {
-    const cards = stageTrack.querySelectorAll('.service-card-3d');
-    const isNarrow = window.innerWidth < 760;
-    const xStep = isNarrow ? 185 : 300;
-    const total = SERVICES.length;
-
-    cards.forEach((card, i) => {
-      let diff = i - activeServiceIdx;
-      if (diff > total / 2) diff -= total;
-      if (diff < -total / 2) diff += total;
-
-      const abs = Math.abs(diff);
-      const isCenter = diff === 0;
-      const translateX = diff * xStep;
-      const translateZ = isCenter ? 60 : -140 - abs * 110;
-      const rotateY = diff * (isNarrow ? -18 : -24);
-      const scale = isCenter ? 1 : Math.max(0.72, 0.9 - abs * 0.08);
-      const opacity = isCenter ? 1 : abs === 1 ? 0.58 : 0.24;
-
-      card.classList.toggle('is-center', isCenter);
-      card.style.zIndex = String(20 - abs);
-      card.style.opacity = String(opacity);
-      card.style.filter = isCenter ? 'none' : 'brightness(0.72)';
-      card.style.transform = `translate(-50%, -50%) translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
-    });
-
-    serviceTabsEl.querySelectorAll('.service-tab').forEach((t, i) => {
-      t.classList.toggle('active', i === activeServiceIdx);
-      t.setAttribute('aria-selected', String(i === activeServiceIdx));
-    });
-    stageDashes.querySelectorAll('.dash').forEach((d, i) => {
-      d.classList.toggle('active', i === activeServiceIdx);
-    });
-    stageCounter.textContent = `${SERVICES[activeServiceIdx].num} / 05`;
-  }
-
-  function goToService(idx) {
-    activeServiceIdx = ((idx % SERVICES.length) + SERVICES.length) % SERVICES.length;
-    updateStage3D();
-  }
-
-  document.getElementById('stagePrevBtn').addEventListener('click', () => goToService(activeServiceIdx - 1));
-  document.getElementById('stageNextBtn').addEventListener('click', () => goToService(activeServiceIdx + 1));
-
-  const stageViewport = document.getElementById('stageViewport');
-  stageViewport.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') goToService(activeServiceIdx - 1);
-    if (e.key === 'ArrowRight') goToService(activeServiceIdx + 1);
+    const card = document.createElement('article');
+    card.className = 'service-video-card';
+    card.id = `service-card-${s.id}`;
+    card.innerHTML = buildServiceVideoCardHTML(s);
+    servicesVideoGrid.appendChild(card);
   });
 
   function attachSwipe(el, onPrev, onNext) {
@@ -537,32 +475,7 @@
     });
     el.addEventListener('pointercancel', () => { startX = null; });
   }
-  attachSwipe(stageViewport, () => goToService(activeServiceIdx - 1), () => goToService(activeServiceIdx + 1));
 
-  viewStageBtn.addEventListener('click', () => {
-    viewStageBtn.classList.add('active');
-    viewStageBtn.setAttribute('aria-pressed', 'true');
-    viewGridBtn.classList.remove('active');
-    viewGridBtn.setAttribute('aria-pressed', 'false');
-    stageWrapper.classList.remove('hidden');
-    servicesGrid.classList.add('hidden');
-    if (liteMode) applyMotionMode(false, false);
-    sceneManager.resizeAll();
-    updateStage3D();
-  });
-  viewGridBtn.addEventListener('click', () => {
-    viewGridBtn.classList.add('active');
-    viewGridBtn.setAttribute('aria-pressed', 'true');
-    viewStageBtn.classList.remove('active');
-    viewStageBtn.setAttribute('aria-pressed', 'false');
-    stageWrapper.classList.add('hidden');
-    servicesGrid.classList.remove('hidden');
-    sceneManager.resizeAll();
-  });
-
-  window.addEventListener('resize', updateStage3D);
-  updateStage3D();
-  sceneManager.start();
   if (liteMode) applyMotionMode(true, false);
 
   /* ── Build Our Work (6 Sample Frames Gallery) ─────────────────────── */
@@ -626,12 +539,16 @@
     const s = SERVICES.find((x) => x.id === id);
     if (!s) return;
     activeModalService = s;
-    const modalHeroImg = document.getElementById('modalHeroImg');
-    if (modalHeroImg) {
-      modalHeroImg.src = s.image;
-      modalHeroImg.alt = s.imageAlt;
+    const modalHeroVideo = document.getElementById('modalHeroVideo');
+    if (modalHeroVideo) {
+      modalHeroVideo.poster = s.image;
+      modalHeroVideo.src = s.video;
+      modalHeroVideo.setAttribute('aria-label', `${s.fullName} sample preview reel`);
+      if (!liteMode) {
+        modalHeroVideo.play().catch(() => {});
+      }
     }
-    modalNum.textContent = `${s.num} / 05 · THOODAKKAM MEDIA`;
+    modalNum.textContent = `${s.num} / 05 · THODAKKAM MEDIA`;
     modalTitle.textContent = s.fullName;
     modalTagline.textContent = s.description;
     modalIncludes.innerHTML = s.includes.map((item) => `<li>${escapeHTML(item)}</li>`).join('');
@@ -644,6 +561,8 @@
   }
 
   function closeServiceModal() {
+    const modalHeroVideo = document.getElementById('modalHeroVideo');
+    if (modalHeroVideo) modalHeroVideo.pause();
     serviceModal.classList.add('hidden');
     document.body.style.overflow = '';
   }

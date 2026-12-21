@@ -2567,3 +2567,200 @@ html.lite-mode .card-icon-circle {
   height: 100%;
   object-fit: cover;
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   v3 CLEAN VIDEO CARD GRID FOR SERVICES (NO 3D STAGE)
+   Balanced 6-column grid: 3 equal cards on row 1, 2 wide cards on row 2
+   ══════════════════════════════════════════════════════════════════════ */
+.services-video-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 22px;
+}
+
+.service-video-card {
+  grid-column: span 2;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(217, 164, 65, 0.24);
+  background:
+    radial-gradient(circle at 90% 4%, rgba(217, 164, 65, 0.1) 0%, transparent 45%),
+    linear-gradient(170deg, #15120d 0%, #0b0907 100%);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.56);
+  transition: transform 0.3s var(--ease-cinema), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Flush second row: services 04 and 05 each span 3 cols (50% / 50%) */
+.service-video-card:nth-child(4),
+.service-video-card:nth-child(5) {
+  grid-column: span 3;
+}
+
+.service-video-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold-border-strong);
+  box-shadow: 0 30px 68px rgba(0, 0, 0, 0.72), 0 0 32px rgba(235, 185, 73, 0.08);
+}
+
+.service-video-card.pulse-highlight {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(235, 185, 73, 0.35), 0 26px 64px rgba(0, 0, 0, 0.72);
+}
+
+.svc-video-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #070605;
+  border-bottom: 1px solid rgba(217, 164, 65, 0.18);
+}
+
+.svc-card-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease-cinema);
+}
+.service-video-card:hover .svc-card-video {
+  transform: scale(1.03);
+}
+
+.svc-video-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 6, 5, 0.18) 0%, transparent 45%, rgba(7, 6, 5, 0.62) 100%);
+  pointer-events: none;
+}
+
+.svc-reel-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(7, 6, 5, 0.78);
+  border: 1px solid rgba(235, 185, 73, 0.45);
+  color: var(--gold);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+.svc-reel-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+html.lite-mode .svc-reel-dot {
+  opacity: 0.4;
+}
+
+.svc-video-num {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(7, 6, 5, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--ink-primary);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.svc-card-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px 22px 22px;
+}
+
+.svc-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.svc-card-icon-sm {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.3px solid var(--gold);
+  background: rgba(235, 185, 73, 0.08);
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.svc-card-kicker {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  line-height: 1.2;
+}
+.svc-card-heading {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 2.5vw, 2.2rem);
+  line-height: 1.06;
+  color: var(--gold);
+  margin: 2px 0 0;
+  letter-spacing: -0.02em;
+}
+
+.modal-hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Responsive video grid */
+@media (max-width: 1024px) {
+  .services-video-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .service-video-card,
+  .service-video-card:nth-child(4),
+  .service-video-card:nth-child(5) {
+    grid-column: span 1;
+  }
+  .service-video-card:nth-child(5) {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 680px) {
+  .services-video-grid {
+    grid-template-columns: 1fr;
+  }
+  .service-video-card,
+  .service-video-card:nth-child(4),
+  .service-video-card:nth-child(5) {
+    grid-column: span 1;
+  }
+  .svc-card-body {
+    padding: 18px 18px 20px;
+  }
+}
