@@ -88,8 +88,8 @@
       includesSummary: 'Photo and video coverage, highlight reel, edited gallery',
       turnaround: 'Highlight reel first, full gallery after',
       style: 'Candid, energetic, storytelling moments',
-      image: 'assets/work-04-events.webp',
-      video: 'assets/service-04-events.mp4',
+      image: 'assets/work-04-events.webp?v=2',
+      video: 'assets/service-04-events.mp4?v=2',
       includes: ['Photo and video coverage', 'Highlight reel', 'Edited gallery'],
       idealFor: ['Weddings', 'Launches', 'Corporate events', 'Celebrations'],
       icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#gold3d)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="rgba(235,185,73,0.16)"/></svg>`
@@ -105,8 +105,8 @@
       includesSummary: 'Strategy, content calendar, creatives, ad setup, reports',
       turnaround: 'Campaign plan first, then ongoing monthly',
       style: 'Story-led content built for the platform',
-      image: 'assets/work-05-marketing.webp',
-      video: 'assets/service-05-marketing.mp4',
+      image: 'assets/work-05-marketing.webp?v=2',
+      video: 'assets/service-05-marketing.mp4?v=2',
       includes: ['Strategy', 'Content calendar', 'Creatives', 'Ad setup', 'Reports'],
       idealFor: ['Startups', 'Local shops', 'Service businesses'],
       icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#gold3d)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V9M17 16v-6"/><path d="m7 11 5-4 5 2 3-4"/></svg>`
@@ -235,14 +235,23 @@
   if (hoursDisplayEl && STUDIO_CONFIG.workingHours) hoursDisplayEl.textContent = STUDIO_CONFIG.workingHours;
 
   const DM_GROW_TEXT = 'Vanakkam Thoodakkam Media! I would love to discuss a shoot / brand growth project for my business.';
-  document.getElementById('whatsappCtaBtn').addEventListener('click', () => {
+  function handleWhatsAppClick() {
     if (STUDIO_CONFIG.whatsappNumber) {
       window.open(`https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(DM_GROW_TEXT)}`, '_blank', 'noopener,noreferrer');
     } else {
       copyText(DM_GROW_TEXT, 'Message copied! Add your WhatsApp number in app.js or use the form.');
-      document.getElementById('clientName').focus({ preventScroll: false });
+      const nameInput = document.getElementById('clientName');
+      if (nameInput) {
+        nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => nameInput.focus({ preventScroll: true }), 420);
+      }
     }
-  });
+  }
+  const waCtaBtn = document.getElementById('whatsappCtaBtn');
+  if (waCtaBtn) waCtaBtn.addEventListener('click', handleWhatsAppClick);
+  const waFloatBtn = document.getElementById('whatsappFloatBtn');
+  if (waFloatBtn) waFloatBtn.addEventListener('click', handleWhatsAppClick);
+
   document.getElementById('igQuickBtn').addEventListener('click', () => {
     if (STUDIO_CONFIG.instagramUrl) window.open(STUDIO_CONFIG.instagramUrl, '_blank', 'noopener,noreferrer');
     else copyText(DM_GROW_TEXT, 'Copied intro — add your Instagram URL in STUDIO_CONFIG.');
@@ -251,6 +260,37 @@
     if (STUDIO_CONFIG.facebookUrl) window.open(STUDIO_CONFIG.facebookUrl, '_blank', 'noopener,noreferrer');
     else copyText(DM_GROW_TEXT, 'Copied intro — add your Facebook URL in STUDIO_CONFIG.');
   });
+
+  /* ── Subtle GPU-Only Cinematic Hero 3D Parallax ───────────────────── */
+  const heroStageEl = document.getElementById('hero3DStage');
+  const heroSectionEl = document.querySelector('.hero');
+  if (heroStageEl && heroSectionEl && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+    let targetX = 0, targetY = 0, curX = 0, curY = 0, rafId = 0;
+    const renderParallax = () => {
+      curX += (targetX - curX) * 0.1;
+      curY += (targetY - curY) * 0.1;
+      heroStageEl.style.setProperty('--px', curX.toFixed(3));
+      heroStageEl.style.setProperty('--py', curY.toFixed(3));
+      if (Math.abs(targetX - curX) > 0.002 || Math.abs(targetY - curY) > 0.002) {
+        rafId = requestAnimationFrame(renderParallax);
+      } else {
+        rafId = 0;
+      }
+    };
+    const queueParallax = () => { if (!rafId) rafId = requestAnimationFrame(renderParallax); };
+    heroSectionEl.addEventListener('pointermove', (ev) => {
+      if (document.documentElement.classList.contains('lite-mode')) return;
+      const r = heroSectionEl.getBoundingClientRect();
+      targetX = Math.max(-1, Math.min(1, ((ev.clientX - r.left) / r.width - 0.5) * 2));
+      targetY = Math.max(-1, Math.min(1, ((ev.clientY - r.top) / r.height - 0.5) * 2));
+      queueParallax();
+    }, { passive: true });
+    heroSectionEl.addEventListener('pointerleave', () => {
+      targetX = 0;
+      targetY = 0;
+      queueParallax();
+    }, { passive: true });
+  }
 
   /* ── Lightweight Motion Mode + Lazy Video Observer ────────────────── */
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
