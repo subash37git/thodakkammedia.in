@@ -14,9 +14,9 @@
     brandName: 'Thoodakkam Media',
     email: 'thodakkammedia@gmail.com',
     founderName: 'Founder & Creative Director',
-    phoneDisplay: '',
-    whatsappNumber: '',
-    instagramUrl: '',
+    phoneDisplay: '919080593794',
+    whatsappNumber: '919080593794',
+    instagramUrl: 'www.instagram.com/thodakkammedia_1/',
     facebookUrl: '',
     serviceArea: 'On-location & studio shoots across Tamil Nadu',
     workingHours: 'Mon – Sat · 9:30 AM – 7:00 PM IST'
