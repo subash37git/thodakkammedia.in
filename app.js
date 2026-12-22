@@ -1,28 +1,30 @@
 /* ══════════════════════════════════════════════════════════════════════
-   THOODAKKAM MEDIA — Interactive UX, Sample Work, Lite Mode & Booking
-   Consistent brand spelling: Thoodakkam Media (email: thodakkammedia@gmail.com)
-   Edit STUDIO_CONFIG below to plug in your name, phone, WhatsApp, socials & city.
+   THODAKKAM MEDIA — Fast, Lag-Free Interactive UX Controller
+   • Lazy IntersectionObserver video playback (zero offscreen CPU lag)
+   • 7-Frame Brand Story Editorial Grid with 3D metallic gold icons
+   • Easy 15-Second Planner -> pre-fills FormSubmit booking form
+   • Premiere Inquiry Pass & FormSubmit AJAX (thodakkammedia@gmail.com)
    ══════════════════════════════════════════════════════════════════════ */
 
 (function () {
   'use strict';
 
-  /* ── Quick Owner Configuration (edit here anytime) ────────────────── */
+  /* ── Quick Owner Configuration (edit anytime) ─────────────────────── */
   const STUDIO_CONFIG = {
     brandName: 'Thoodakkam Media',
     email: 'thodakkammedia@gmail.com',
-    founderName: 'Founder & Creative Director', // Replace with your name
-    phoneDisplay: '',   // e.g. '+91 98XXX XXXXX'
-    whatsappNumber: '', // digits with country code, e.g. '9198XXXXXXXX'
-    instagramUrl: '',   // e.g. 'https://instagram.com/yourhandle'
-    facebookUrl: '',    // e.g. 'https://facebook.com/yourpage'
-    serviceArea: 'On-location & studio shoots', // e.g. 'Chennai & across Tamil Nadu'
+    founderName: 'Founder & Creative Director',
+    phoneDisplay: '',
+    whatsappNumber: '',
+    instagramUrl: '',
+    facebookUrl: '',
+    serviceArea: 'On-location & studio shoots across Tamil Nadu',
     workingHours: 'Mon – Sat · 9:30 AM – 7:00 PM IST'
   };
 
   const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${STUDIO_CONFIG.email}`;
 
-  /* ── Exact Requested Service Details (01–05) ──────────────────────── */
+  /* ── 5 Core Services (with H.264 Main 3.1 looping MP4 reels) ──────── */
   const SERVICES = [
     {
       id: 'cinema',
@@ -37,17 +39,9 @@
       style: 'Cinematic lighting, smooth camera movement, a filmic colour look',
       image: 'assets/work-01-cinema.webp',
       video: 'assets/service-01-cinema.mp4',
-      imageAlt: 'Cinema camera rig on a dolly track with warm golden backlight inside a moody soundstage',
-      includes: [
-        'Concept',
-        'Scripting',
-        'Shoot day',
-        'Colour grading',
-        'Edit',
-        'Final delivery'
-      ],
+      includes: ['Concept', 'Scripting', 'Shoot day', 'Colour grading', 'Edit', 'Final delivery'],
       idealFor: ['Brand films', 'Ads', 'Product teasers', 'Launch videos'],
-      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/><circle cx="6.5" cy="3.5" r="1.5"/><circle cx="11.5" cy="3.5" r="1.5"/></svg>`
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#gold3d)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/><circle cx="6.5" cy="3.5" r="1.5"/><circle cx="11.5" cy="3.5" r="1.5"/></svg>`
     },
     {
       id: 'documentary',
@@ -62,17 +56,9 @@
       style: 'Real, human and story-led',
       image: 'assets/work-02-documentary.webp',
       video: 'assets/service-02-documentary.mp4',
-      imageAlt: 'South Indian brass lamp artisan working in golden window light inside a heritage workshop',
-      includes: [
-        'Research',
-        'Interviews',
-        'Shoot',
-        'Edit',
-        'Sound',
-        'Release version'
-      ],
+      includes: ['Research', 'Interviews', 'Shoot', 'Edit', 'Sound', 'Release version'],
       idealFor: ['Brand stories', 'Institutions', 'Community and personal stories'],
-      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4l2 5M14 4l2 5"/><polygon points="10,12 15,14.5 10,17" fill="currentColor" stroke="none"/></svg>`
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#gold3d)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4l2 5M14 4l2 5"/><polygon points="10,12 15,14.5 10,17" fill="url(#goldFace)" stroke="none"/></svg>`
     },
     {
       id: 'product',
@@ -87,16 +73,9 @@
       style: 'Clean, crisp, true-to-colour',
       image: 'assets/work-03-product.webp',
       video: 'assets/service-03-product.mp4',
-      imageAlt: 'Matte black and amber glass fragrance bottle on dark basalt stone with warm golden rim light',
-      includes: [
-        'Styling',
-        'Lighting',
-        'Shoot',
-        'Retouching',
-        'Web and social sizes'
-      ],
+      includes: ['Styling', 'Lighting', 'Shoot', 'Retouching', 'Web and social sizes'],
       idealFor: ['Online stores', 'Catalogues', 'Packaging', 'Social posts'],
-      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#gold3d)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`
     },
     {
       id: 'events',
@@ -111,14 +90,9 @@
       style: 'Candid, energetic, storytelling moments',
       image: 'assets/work-04-events.webp',
       video: 'assets/service-04-events.mp4',
-      imageAlt: 'Grand South Indian wedding reception courtyard illuminated by warm golden chandeliers and fairy lights',
-      includes: [
-        'Photo and video coverage',
-        'Highlight reel',
-        'Edited gallery'
-      ],
+      includes: ['Photo and video coverage', 'Highlight reel', 'Edited gallery'],
       idealFor: ['Weddings', 'Launches', 'Corporate events', 'Celebrations'],
-      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#gold3d)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="rgba(235,185,73,0.16)"/></svg>`
     },
     {
       id: 'marketing',
@@ -133,85 +107,65 @@
       style: 'Story-led content built for the platform',
       image: 'assets/work-05-marketing.webp',
       video: 'assets/service-05-marketing.mp4',
-      imageAlt: 'Creative studio desk with colour-grading monitor showing warm amber film frames and brass editing dial',
-      includes: [
-        'Strategy',
-        'Content calendar',
-        'Creatives',
-        'Ad setup',
-        'Reports'
-      ],
+      includes: ['Strategy', 'Content calendar', 'Creatives', 'Ad setup', 'Reports'],
       idealFor: ['Startups', 'Local shops', 'Service businesses'],
-      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V9M17 16v-6"/><path d="m7 11 5-4 5 2 3-4"/></svg>`
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#gold3d)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V9M17 16v-6"/><path d="m7 11 5-4 5 2 3-4"/></svg>`
     }
   ];
 
-  /* ── 6 Sample Work Frames (clearly labelled as sample work) ──────── */
-  const SAMPLE_WORK = [
+  /* ── Exact User-Provided 7 Brand Story Frames + 3D Gold Icons ─────── */
+  const STORY_FRAMES = [
     {
-      src: 'assets/work-01-cinema.webp',
-      category: 'cinema',
-      catLabel: 'Cinema Shoot',
-      title: 'Soundstage Brand Film Look',
-      desc: 'Dolly camera rig, tungsten backlight and haze setup for commercial launches.',
-      alt: 'Sample cinema shoot frame showing a camera rig on a dolly track with warm golden backlight inside a moody soundstage'
+      label: 'FRAME 1 · THE BEGINNING',
+      title: 'Every story has a beginning.',
+      body: '“Thodakkam” means “beginning”. It is our name and our belief.',
+      icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#1e170e" stroke="url(#gold3d)" stroke-width="1.8"/><path d="M12 6.5 13.7 10.3 17.5 12 13.7 13.7 12 17.5 10.3 13.7 6.5 12 10.3 10.3 12 6.5Z" fill="url(#goldFace)"/></svg>`
     },
     {
-      src: 'assets/work-02-documentary.webp',
-      category: 'documentary',
-      catLabel: 'Documentary Film',
-      title: 'Heritage Craft Story',
-      desc: 'Intimate natural-light framing celebrating artisans and real human craft.',
-      alt: 'Sample documentary still of a South Indian brass lamp artisan working in golden window light inside a heritage workshop'
+      label: 'FRAME 2 · WHERE WE STARTED',
+      title: 'Our beginning was one camera.',
+      body: 'One camera, and many stories waiting to be told.',
+      icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h2l1.4-2h4.2l1.4 2h2A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z" fill="#1e170e" stroke="url(#gold3d)" stroke-width="1.8"/><circle cx="12" cy="12.5" r="3.6" fill="#0d0a06" stroke="url(#goldFace)" stroke-width="1.8"/><circle cx="12" cy="12.5" r="1.2" fill="url(#goldFace)"/></svg>`
     },
     {
-      src: 'assets/work-03-product.webp',
-      category: 'product',
-      catLabel: 'Product Photography',
-      title: 'Fragrance Studio Frame',
-      desc: 'Clean, true-to-colour bottle lighting on dark basalt stone for e-commerce.',
-      alt: 'Sample product photography of a matte black and amber glass bottle resting on dark stone with warm rim lighting'
+      label: 'FRAME 3 · WHY WE EXIST',
+      title: 'Tamil Nadu’s businesses deserve to be filmed beautifully.',
+      body: 'Behind every business there is a story. Showing it well is our job.',
+      icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3c-3.9 0-7 3.1-7 7 0 5.2 7 11 7 11s7-5.8 7-11c0-3.9-3.1-7-7-7Z" fill="#1e170e" stroke="url(#gold3d)" stroke-width="1.8"/><circle cx="12" cy="10" r="2.7" fill="url(#goldFace)"/></svg>`
     },
     {
-      src: 'assets/work-04-events.webp',
-      category: 'events',
-      catLabel: 'Grand Event',
-      title: 'Evening Courtyard Gala',
-      desc: 'Warm candid atmosphere capturing chandeliers, guests and celebration energy.',
-      alt: 'Sample event photograph of a grand South Indian wedding courtyard illuminated by golden chandeliers and fairy lights at night'
+      label: 'FRAME 4 · WHAT WE BELIEVE',
+      title: 'We don’t just record moments. We tell your story.',
+      body: 'A camera records what happens. We choose what matters and shape it into a story people remember.',
+      icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6.5 5.5 12 5.5 21.5 12 21.5 12 17.5 18.5 12 18.5 2.5 12 2.5 12Z" fill="#1e170e" stroke="url(#gold3d)" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="url(#goldFace)"/><circle cx="12" cy="12" r="1.2" fill="#120e09"/></svg>`
     },
     {
-      src: 'assets/work-05-marketing.webp',
-      category: 'marketing',
-      catLabel: 'Digital Marketing',
-      title: 'Colour Suite & Campaign Desk',
-      desc: 'Story-led creative review and social reel grading built for platform growth.',
-      alt: 'Sample creative studio desk showing a colour-grading monitor with warm amber frames, brass dial and notebook'
+      label: 'FRAME 5 · WHAT WE DO',
+      title: 'One team. One hub.',
+      body: 'Cinema shoots · Documentary films · Product photography · Grand events · Targeted digital marketing',
+      icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><polygon points="12,3 20.5,8 12,13 3.5,8" fill="url(#goldFace)"/><path d="m3.5 12 8.5 5 8.5-5M3.5 16l8.5 5 8.5-5" stroke="url(#gold3d)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
     },
     {
-      src: 'assets/work-06-teaser.webp',
-      category: 'cinema',
-      catLabel: 'Launch Teaser',
-      title: 'Anamorphic Optics & Slate',
-      desc: 'High-contrast macro visual tone for product teasers and title reveals.',
-      alt: 'Sample macro still of a brass-ringed cinema lens and director clapperboard catching a warm golden light beam'
+      label: 'FRAME 6 · HOW WE WORK',
+      title: 'From idea to audience.',
+      body: 'Find the story → Plan → Shoot → Edit → Release. You always know what happens next.',
+      icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="#1e170e" stroke="url(#gold3d)" stroke-width="1.8"/><path d="M7 12h8M12 8.5l3.5 3.5-3.5 3.5" stroke="url(#goldFace)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    },
+    {
+      label: 'FRAME 7 · BEGIN WITH US',
+      eyebrowTop: 'VANAKKAM!',
+      title: 'Ready to tell your story?',
+      body: 'Every story has a beginning. Begin with us.',
+      closingNote: 'Send us a message to book your shoot.',
+      isClosing: true,
+      icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="15" rx="2.5" fill="#1e170e" stroke="url(#gold3d)" stroke-width="1.8"/><path d="M3 10h18M7.5 5l2.5 5M14 5l2.5 5" stroke="url(#goldFace)" stroke-width="1.7" stroke-linecap="round"/><polygon points="10.5,12.2 15.5,15 10.5,17.8" fill="url(#goldFace)"/></svg>`
     }
-  ];
-
-  const BRAND_DECK = [
-    { src: 'assets/deck-01.webp', title: '01 · Cover — Every story has a beginning', sub: 'Thoodakkam Media Official Identity', alt: 'Thoodakkam Media carousel card 1 cover: Every story has a beginning' },
-    { src: 'assets/deck-02.webp', title: '02 · Service 01 — Cinema-quality shoots', sub: 'Brand films & ads, concept to final frame', alt: 'Thoodakkam Media carousel card 2: Cinema-quality shoots' },
-    { src: 'assets/deck-03.webp', title: '03 · Service 02 — Documentary films', sub: 'Real stories handled end to end', alt: 'Thoodakkam Media carousel card 3: Documentary films' },
-    { src: 'assets/deck-04.webp', title: '04 · Service 03 — Product photography', sub: 'Crisp images that stand out and sell', alt: 'Thoodakkam Media carousel card 4: Product photography' },
-    { src: 'assets/deck-05.webp', title: '05 · Service 04 — Grand events', sub: 'Photo & video for every big moment', alt: 'Thoodakkam Media carousel card 5: Grand events' },
-    { src: 'assets/deck-06.webp', title: '06 · Service 05 — Targeted digital marketing', sub: 'Putting your story in front of the right audience', alt: 'Thoodakkam Media carousel card 6: Targeted digital marketing' },
-    { src: 'assets/deck-07.webp', title: '07 · Vanakkam! — Ready to tell your story?', sub: 'Begin with us · Book a Shoot', alt: 'Thoodakkam Media carousel card 7: Vanakkam, ready to tell your story?' }
   ];
 
   const SCALE_INFO = {
     focused: {
       label: 'Focused Production',
-      turnaround: 'Turnaround agreed in your brief (typically compact)',
+      turnaround: 'Turnaround agreed in your brief',
       bonus: 'Streamlined crew & core hero deliverables'
     },
     standard: {
@@ -226,14 +180,20 @@
     }
   };
 
-  /* ── Toast & Clipboard Helpers ────────────────────────────────────── */
+  /* ── Helpers ──────────────────────────────────────────────────────── */
+  function escapeHTML(str) {
+    return String(str).replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
+
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3000);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
   }
 
   function copyText(text, successMsg) {
@@ -250,16 +210,12 @@
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
-    try {
-      document.execCommand('copy');
-      showToast(successMsg);
-    } catch (_) {
-      showToast('Copy not supported in this browser — please select the text.');
-    }
+    try { document.execCommand('copy'); showToast(successMsg); }
+    catch (_) { showToast('Copy not supported — please select the text.'); }
     ta.remove();
   }
 
-  /* ── Populate Owner Config Fields Safely ──────────────────────────── */
+  /* ── Owner Config Hydration ───────────────────────────────────────── */
   const founderNameEl = document.getElementById('founderName');
   if (founderNameEl && STUDIO_CONFIG.founderName) founderNameEl.textContent = STUDIO_CONFIG.founderName;
 
@@ -278,42 +234,28 @@
   const hoursDisplayEl = document.getElementById('studioHoursDisplay');
   if (hoursDisplayEl && STUDIO_CONFIG.workingHours) hoursDisplayEl.textContent = STUDIO_CONFIG.workingHours;
 
-  /* ── Smart WhatsApp & Social Buttons ──────────────────────────────── */
-  const DM_GROW_TEXT = 'Vanakkam Thoodakkam Media! GROW — I would love to discuss a shoot / brand growth project for my business.';
-
-  function handleWhatsAppClick() {
+  const DM_GROW_TEXT = 'Vanakkam Thoodakkam Media! I would love to discuss a shoot / brand growth project for my business.';
+  document.getElementById('whatsappCtaBtn').addEventListener('click', () => {
     if (STUDIO_CONFIG.whatsappNumber) {
-      const url = `https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(DM_GROW_TEXT)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      window.open(`https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(DM_GROW_TEXT)}`, '_blank', 'noopener,noreferrer');
     } else {
-      copyText(DM_GROW_TEXT, 'Message copied! Add your WhatsApp number in app.js or send via the form.');
-      const formEl = document.getElementById('clientName');
-      if (formEl) formEl.focus({ preventScroll: false });
+      copyText(DM_GROW_TEXT, 'Message copied! Add your WhatsApp number in app.js or use the form.');
+      document.getElementById('clientName').focus({ preventScroll: false });
     }
-  }
-
-  const whatsappBtn = document.getElementById('whatsappCtaBtn');
-  if (whatsappBtn) whatsappBtn.addEventListener('click', handleWhatsAppClick);
-
+  });
   document.getElementById('igQuickBtn').addEventListener('click', () => {
-    if (STUDIO_CONFIG.instagramUrl) {
-      window.open(STUDIO_CONFIG.instagramUrl, '_blank', 'noopener,noreferrer');
-    } else {
-      copyText(DM_GROW_TEXT, 'Copied intro message — add your Instagram URL in STUDIO_CONFIG.');
-    }
+    if (STUDIO_CONFIG.instagramUrl) window.open(STUDIO_CONFIG.instagramUrl, '_blank', 'noopener,noreferrer');
+    else copyText(DM_GROW_TEXT, 'Copied intro — add your Instagram URL in STUDIO_CONFIG.');
   });
   document.getElementById('fbQuickBtn').addEventListener('click', () => {
-    if (STUDIO_CONFIG.facebookUrl) {
-      window.open(STUDIO_CONFIG.facebookUrl, '_blank', 'noopener,noreferrer');
-    } else {
-      copyText(DM_GROW_TEXT, 'Copied intro message — add your Facebook URL in STUDIO_CONFIG.');
-    }
+    if (STUDIO_CONFIG.facebookUrl) window.open(STUDIO_CONFIG.facebookUrl, '_blank', 'noopener,noreferrer');
+    else copyText(DM_GROW_TEXT, 'Copied intro — add your Facebook URL in STUDIO_CONFIG.');
   });
 
-  /* ── Detect Slow Phones / Reduced Motion → Plain No-3D Lite Fallback ─ */
+  /* ── Lightweight Motion Mode + Lazy Video Observer ────────────────── */
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-  const isSlowDevice = Boolean(
+  let liteMode = Boolean(
     prefersReduced ||
     (conn && conn.saveData) ||
     (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
@@ -321,19 +263,21 @@
   );
 
   const hero3D = window.Cinema3D.createHeroCinema3D(document.getElementById('heroCanvas'));
-
   const motionToggle = document.getElementById('motionToggle');
   const motionToggleLabel = document.getElementById('motionToggleLabel');
-  let liteMode = isSlowDevice;
+  const visibleVideos = new Set();
 
-  function syncVideosMotion(isPaused) {
-    document.querySelectorAll('.svc-card-video, .modal-hero-video').forEach((vid) => {
-      if (isPaused) {
+  function syncVideosMotion() {
+    document.querySelectorAll('.svc-card-video').forEach((vid) => {
+      if (liteMode || !visibleVideos.has(vid)) {
         vid.pause();
-      } else if (vid.getAttribute('src')) {
+      } else {
+        vid.muted = true;
         vid.play().catch(() => {});
       }
     });
+    const modalVid = document.getElementById('modalHeroVideo');
+    if (modalVid && liteMode) modalVid.pause();
   }
 
   function applyMotionMode(isLite, announce) {
@@ -342,31 +286,12 @@
     motionToggle.setAttribute('aria-pressed', String(liteMode));
     if (motionToggleLabel) motionToggleLabel.textContent = liteMode ? 'Resume motion' : 'Pause motion';
     hero3D.setPaused(liteMode);
-    syncVideosMotion(liteMode);
-
-    if (liteMode && heroLogoStage) {
-      heroLogoStage.style.transform = '';
-    }
-
-    if (announce) {
-      showToast(liteMode ? 'Motion paused — static previews active' : 'Motion & video previews resumed');
-    }
+    syncVideosMotion();
+    if (announce) showToast(liteMode ? 'Motion paused — static previews active' : 'Motion & video previews resumed');
   }
-
   motionToggle.addEventListener('click', () => applyMotionMode(!liteMode, true));
 
-  // Hero logo subtle 3D mouse-tilt depth parallax (skipped in Lite Mode)
-  const heroLogoStage = document.getElementById('heroLogoStage');
-  if (heroLogoStage) {
-    window.addEventListener('mousemove', (e) => {
-      if (liteMode) return;
-      const rx = ((e.clientY / window.innerHeight) - 0.5) * -7;
-      const ry = ((e.clientX / window.innerWidth) - 0.5) * 9;
-      heroLogoStage.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-    }, { passive: true });
-  }
-
-  /* ── Header Scroll State & Mobile Menu ────────────────────────────── */
+  /* ── Header Scroll & Mobile Menu ──────────────────────────────────── */
   const siteHeader = document.getElementById('siteHeader');
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');
@@ -374,7 +299,6 @@
   window.addEventListener('scroll', () => {
     siteHeader.classList.toggle('scrolled', window.scrollY > 36);
   }, { passive: true });
-
   menuToggle.addEventListener('click', () => {
     const open = mainNav.classList.toggle('open');
     menuToggle.setAttribute('aria-expanded', String(open));
@@ -386,22 +310,55 @@
     });
   });
 
-  /* ── Build 5 Service Video Cards (Clean Flat Grid, Zero 3D Stage) ─── */
+  /* ── Build 5 Service Video Cards (Lazy Play Only When Visible) ────── */
   const serviceTabsEl = document.getElementById('serviceTabs');
   const servicesVideoGrid = document.getElementById('servicesVideoGrid');
 
-  function buildServiceVideoCardHTML(s) {
-    return `
+  const videoObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const vid = entry.target;
+          if (entry.isIntersecting) {
+            visibleVideos.add(vid);
+            if (!liteMode) vid.play().catch(() => {});
+          } else {
+            visibleVideos.delete(vid);
+            vid.pause();
+          }
+        });
+      }, { threshold: 0.2 })
+    : null;
+
+  SERVICES.forEach((s, idx) => {
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'service-tab' + (idx === 0 ? ' active' : '');
+    tab.innerHTML = `<span class="tab-num">${s.num}</span><span>${s.label}</span>`;
+    tab.addEventListener('click', () => {
+      serviceTabsEl.querySelectorAll('.service-tab').forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = document.getElementById(`service-card-${s.id}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.add('pulse-highlight');
+        setTimeout(() => target.classList.remove('pulse-highlight'), 1300);
+      }
+    });
+    serviceTabsEl.appendChild(tab);
+
+    const card = document.createElement('article');
+    card.className = 'service-video-card';
+    card.id = `service-card-${s.id}`;
+    card.innerHTML = `
       <div class="svc-video-media">
         <video
           class="svc-card-video"
           src="${s.video}"
           poster="${s.image}"
-          autoplay
           muted
           loop
           playsinline
-          preload="auto"
+          preload="metadata"
           aria-label="${escapeHTML(s.fullName)} sample preview reel"
         ></video>
         <div class="svc-video-scrim" aria-hidden="true"></div>
@@ -423,115 +380,64 @@
           <span><strong>Turnaround:</strong> ${s.turnaround}</span>
         </div>
         <div class="card-actions">
-          <button type="button" class="card-link-btn" data-open-service="${s.id}">
-            Full details <span aria-hidden="true">&rarr;</span>
-          </button>
-          <button type="button" class="card-book-mini" data-book-service="${s.fullName}">
-            Book
-          </button>
+          <button type="button" class="card-link-btn" data-open-service="${s.id}">Full details &rarr;</button>
+          <button type="button" class="card-book-mini" data-book-service="${s.fullName}">Book</button>
         </div>
       </div>
     `;
-  }
-
-  SERVICES.forEach((s, idx) => {
-    const tab = document.createElement('button');
-    tab.type = 'button';
-    tab.className = 'service-tab' + (idx === 0 ? ' active' : '');
-    tab.innerHTML = `<span class="tab-num">${s.num}</span><span>${s.label}</span>`;
-    tab.addEventListener('click', () => {
-      serviceTabsEl.querySelectorAll('.service-tab').forEach((t) => t.classList.remove('active'));
-      tab.classList.add('active');
-      const target = document.getElementById(`service-card-${s.id}`);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        target.classList.add('pulse-highlight');
-        setTimeout(() => target.classList.remove('pulse-highlight'), 1400);
-      }
-    });
-    serviceTabsEl.appendChild(tab);
-
-    const card = document.createElement('article');
-    card.className = 'service-video-card';
-    card.id = `service-card-${s.id}`;
-    card.innerHTML = buildServiceVideoCardHTML(s);
     servicesVideoGrid.appendChild(card);
 
-    // Ensure DOM autoplay properties are explicitly set for Safari/Chrome after innerHTML injection
     const vid = card.querySelector('video');
     if (vid) {
       vid.muted = true;
       vid.defaultMuted = true;
       vid.playsInline = true;
-      vid.loop = true;
-      if (!liteMode) {
-        vid.play().catch(() => {});
+      if (videoObserver) {
+        videoObserver.observe(vid);
+      } else {
+        visibleVideos.add(vid);
+        if (!liteMode) vid.play().catch(() => {});
       }
     }
   });
 
-  function attachSwipe(el, onPrev, onNext) {
-    let startX = null;
-    el.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button')) return;
-      startX = e.clientX;
-    });
-    el.addEventListener('pointerup', (e) => {
-      if (startX === null) return;
-      const dx = e.clientX - startX;
-      if (dx > 45) onPrev();
-      else if (dx < -45) onNext();
-      startX = null;
-    });
-    el.addEventListener('pointercancel', () => { startX = null; });
-  }
-
   if (liteMode) applyMotionMode(true, false);
 
-  /* ── Build Our Work (6 Sample Frames Gallery) ─────────────────────── */
-  const workGrid = document.getElementById('workGrid');
-  const workFilters = document.getElementById('workFilters');
-
-  function renderWorkGrid(filterCat) {
-    const items = filterCat === 'all'
-      ? SAMPLE_WORK
-      : SAMPLE_WORK.filter((item) => item.category === filterCat);
-
-    workGrid.innerHTML = '';
-    items.forEach((item) => {
-      const globalIdx = SAMPLE_WORK.indexOf(item);
-      const card = document.createElement('button');
-      card.type = 'button';
-      card.className = 'work-card';
-      card.setAttribute('aria-label', `${item.title} (${item.catLabel}, Sample work). Click to expand.`);
+  /* ── Build 7 Brand Story Frames Grid (Exact User Copy + 3D Icons) ── */
+  const storyFramesGrid = document.getElementById('storyFramesGrid');
+  STORY_FRAMES.forEach((f) => {
+    const card = document.createElement('article');
+    card.className = 'story-frame-card' + (f.isClosing ? ' is-closing' : '');
+    if (f.isClosing) {
       card.innerHTML = `
-        <div class="work-media">
-          <img src="${item.src}" alt="${escapeHTML(item.alt)}" loading="eager" width="960" height="540" />
-          <span class="sample-tag">Sample work</span>
+        <div>
+          <div class="story-frame-top" style="margin-bottom:8px;justify-content:flex-start;gap:12px;">
+            <div class="story-icon-3d" aria-hidden="true">${f.icon}</div>
+            <div>
+              <span class="story-frame-label">${escapeHTML(f.label)}</span>
+              <div class="vanakkam" style="display:block;margin:2px 0 0;">${escapeHTML(f.eyebrowTop)}</div>
+            </div>
+          </div>
+          <h3 class="story-frame-title">${escapeHTML(f.title)}</h3>
+          <p class="story-frame-body">${escapeHTML(f.body)}</p>
         </div>
-        <div class="work-meta">
-          <span class="work-cat">${escapeHTML(item.catLabel)}</span>
-          <strong>${escapeHTML(item.title)}</strong>
-          <p>${escapeHTML(item.desc)}</p>
+        <div class="story-closing-cta">
+          <a href="#contact" class="btn btn-gold btn-lg">Contact us today</a>
+          <p class="story-closing-note">${escapeHTML(f.closingNote)}</p>
         </div>
       `;
-      card.addEventListener('click', () => openLightbox(SAMPLE_WORK, globalIdx));
-      workGrid.appendChild(card);
-    });
-  }
-
-  workFilters.querySelectorAll('.filter-pill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      workFilters.querySelectorAll('.filter-pill').forEach((b) => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      renderWorkGrid(btn.dataset.filter);
-    });
+    } else {
+      card.innerHTML = `
+        <div class="story-frame-top">
+          <div class="story-icon-3d" aria-hidden="true">${f.icon}</div>
+          <span class="story-frame-label">${escapeHTML(f.label)}</span>
+        </div>
+        <h3 class="story-frame-title">${escapeHTML(f.title)}</h3>
+        <p class="story-frame-body">${escapeHTML(f.body)}</p>
+      `;
+    }
+    storyFramesGrid.appendChild(card);
   });
-  renderWorkGrid('all');
 
   /* ── Service Detail Modal ─────────────────────────────────────────── */
   const serviceModal = document.getElementById('serviceModal');
@@ -542,7 +448,6 @@
   const modalIdealFor = document.getElementById('modalIdealFor');
   const modalTurnaround = document.getElementById('modalTurnaround');
   const modalStyle = document.getElementById('modalStyle');
-  const modalBookBtn = document.getElementById('modalBookBtn');
   let activeModalService = null;
 
   function openServiceModal(id) {
@@ -551,12 +456,13 @@
     activeModalService = s;
     const modalHeroVideo = document.getElementById('modalHeroVideo');
     if (modalHeroVideo) {
+      modalHeroVideo.muted = true;
+      modalHeroVideo.defaultMuted = true;
+      modalHeroVideo.playsInline = true;
       modalHeroVideo.poster = s.image;
       modalHeroVideo.src = s.video;
       modalHeroVideo.setAttribute('aria-label', `${s.fullName} sample preview reel`);
-      if (!liteMode) {
-        modalHeroVideo.play().catch(() => {});
-      }
+      if (!liteMode) modalHeroVideo.play().catch(() => {});
     }
     modalNum.textContent = `${s.num} / 05 · THODAKKAM MEDIA`;
     modalTitle.textContent = s.fullName;
@@ -579,126 +485,24 @@
 
   document.body.addEventListener('click', (e) => {
     const openBtn = e.target.closest('[data-open-service]');
-    if (openBtn) {
-      openServiceModal(openBtn.dataset.openService);
-      return;
-    }
+    if (openBtn) { openServiceModal(openBtn.dataset.openService); return; }
     const bookBtn = e.target.closest('[data-book-service]');
-    if (bookBtn) {
-      prefillAndScrollToContact(bookBtn.dataset.bookService);
-    }
+    if (bookBtn) prefillAndScrollToContact(bookBtn.dataset.bookService);
   });
 
   document.getElementById('modalCloseBtn').addEventListener('click', closeServiceModal);
   document.getElementById('modalDismissBtn').addEventListener('click', closeServiceModal);
-  serviceModal.addEventListener('click', (e) => {
-    if (e.target === serviceModal) closeServiceModal();
-  });
-  modalBookBtn.addEventListener('click', () => {
+  serviceModal.addEventListener('click', (e) => { if (e.target === serviceModal) closeServiceModal(); });
+  document.getElementById('modalBookBtn').addEventListener('click', () => {
     if (!activeModalService) return;
     closeServiceModal();
     prefillAndScrollToContact(activeModalService.fullName);
   });
-
-  /* ── Interactive 7-Frame Brand Campaign Deck ──────────────────────── */
-  const deckStage = document.getElementById('deckStage');
-  const deckTitle = document.getElementById('deckTitle');
-  const deckSub = document.getElementById('deckSub');
-  let activeDeckIdx = 0;
-
-  BRAND_DECK.forEach((frame, idx) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'deck-card';
-    btn.setAttribute('aria-label', `${frame.title}. Click to center or zoom.`);
-    btn.innerHTML = `<img src="${frame.src}" alt="${escapeHTML(frame.alt)}" loading="eager" /><span class="deck-card-zoom">EXPAND &nearr;</span>`;
-    btn.addEventListener('click', () => {
-      if (idx === activeDeckIdx) openLightbox(BRAND_DECK, idx);
-      else goToDeck(idx);
-    });
-    deckStage.appendChild(btn);
-  });
-
-  function updateDeck() {
-    const cards = deckStage.querySelectorAll('.deck-card');
-    const total = BRAND_DECK.length;
-    const compact = window.innerWidth < 680;
-    const spread = compact ? 105 : 165;
-
-    cards.forEach((c, i) => {
-      let diff = i - activeDeckIdx;
-      if (diff > total / 2) diff -= total;
-      if (diff < -total / 2) diff += total;
-      const abs = Math.abs(diff);
-      const isCenter = diff === 0;
-      const tx = diff * spread;
-      const tz = isCenter ? 80 : -80 - abs * 65;
-      const ry = diff * (compact ? -14 : -18);
-      const rz = diff * 2.2;
-      const scale = isCenter ? 1 : Math.max(0.7, 0.88 - abs * 0.08);
-
-      c.classList.toggle('is-center', isCenter);
-      c.style.zIndex = String(30 - abs);
-      c.style.opacity = String(abs > 3 ? 0 : isCenter ? 1 : 0.72 - abs * 0.14);
-      c.style.transform = `translate(-50%, -50%) translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${scale})`;
-    });
-    deckTitle.textContent = BRAND_DECK[activeDeckIdx].title;
-    deckSub.textContent = BRAND_DECK[activeDeckIdx].sub;
-  }
-
-  function goToDeck(idx) {
-    activeDeckIdx = ((idx % BRAND_DECK.length) + BRAND_DECK.length) % BRAND_DECK.length;
-    updateDeck();
-  }
-
-  document.getElementById('deckPrevBtn').addEventListener('click', () => goToDeck(activeDeckIdx - 1));
-  document.getElementById('deckNextBtn').addEventListener('click', () => goToDeck(activeDeckIdx + 1));
-  attachSwipe(deckStage, () => goToDeck(activeDeckIdx - 1), () => goToDeck(activeDeckIdx + 1));
-  window.addEventListener('resize', updateDeck);
-  updateDeck();
-
-  /* ── Shared Fullscreen Lightbox (Sample Work & Brand Deck) ────────── */
-  const lightboxModal = document.getElementById('lightboxModal');
-  const lightboxImg = document.getElementById('lightboxImg');
-  const lightboxTitle = document.getElementById('lightboxTitle');
-  let lightboxList = BRAND_DECK;
-  let lightboxIdx = 0;
-
-  function openLightbox(list, idx) {
-    lightboxList = list;
-    lightboxIdx = ((idx % list.length) + list.length) % list.length;
-    const item = list[lightboxIdx];
-    lightboxImg.src = item.src;
-    lightboxImg.alt = item.alt || item.title;
-    const captionSub = item.sub || item.desc || '';
-    const prefix = item.catLabel ? `[Sample work · ${item.catLabel}] ` : '';
-    lightboxTitle.textContent = `${prefix}${item.title}${captionSub ? ' — ' + captionSub : ''}`;
-    lightboxModal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLightbox() {
-    lightboxModal.classList.add('hidden');
-    document.body.style.overflow = '';
-  }
-
-  document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
-  document.getElementById('lightboxPrevBtn').addEventListener('click', () => openLightbox(lightboxList, lightboxIdx - 1));
-  document.getElementById('lightboxNextBtn').addEventListener('click', () => openLightbox(lightboxList, lightboxIdx + 1));
-  lightboxModal.addEventListener('click', (e) => {
-    if (e.target === lightboxModal) closeLightbox();
-  });
-
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (!serviceModal.classList.contains('hidden')) closeServiceModal();
-      if (!lightboxModal.classList.contains('hidden')) closeLightbox();
-    } else if (!lightboxModal.classList.contains('hidden')) {
-      if (e.key === 'ArrowLeft') openLightbox(lightboxList, lightboxIdx - 1);
-      if (e.key === 'ArrowRight') openLightbox(lightboxList, lightboxIdx + 1);
-    }
+    if (e.key === 'Escape' && !serviceModal.classList.contains('hidden')) closeServiceModal();
   });
 
-  /* ── Interactive Quick Shoot Planner ──────────────────────────────── */
+  /* ── Easy 15-Second Planner ───────────────────────────────────────── */
   const plannerServicesEl = document.getElementById('plannerServices');
   const summaryCount = document.getElementById('summaryCount');
   const summaryTitle = document.getElementById('summaryTitle');
@@ -717,10 +521,7 @@
     chip.setAttribute('aria-pressed', String(selectedServiceIds.has(s.id)));
     chip.addEventListener('click', () => {
       if (selectedServiceIds.has(s.id)) {
-        if (selectedServiceIds.size === 1) {
-          showToast('Please keep at least one service selected.');
-          return;
-        }
+        if (selectedServiceIds.size === 1) { showToast('Please keep at least one service selected.'); return; }
         selectedServiceIds.delete(s.id);
       } else {
         selectedServiceIds.add(s.id);
@@ -763,10 +564,7 @@
     const scale = SCALE_INFO[selectedScale];
     summaryCount.textContent = `${chosen.length} ${chosen.length === 1 ? 'Service' : 'Services'}`;
     summaryTitle.textContent = chosen.length > 2 ? 'Full-Hub Brand Story Package' : scale.label;
-
-    const turnaroundText = chosen.length === 1 ? chosen[0].turnaround : scale.turnaround;
-    summaryTurnaround.textContent = `${turnaroundText} · Target: ${selectedTimeline}`;
-
+    summaryTurnaround.textContent = `${chosen.length === 1 ? chosen[0].turnaround : scale.turnaround} · Target: ${selectedTimeline}`;
     const items = chosen.map((s) => `<strong>${s.fullName}:</strong> ${s.includesSummary}`);
     items.push(`<strong>Workflow:</strong> ${scale.bonus}`);
     summaryDeliverables.innerHTML = items.map((html) => `<li>${html}</li>`).join('');
@@ -777,23 +575,22 @@
     const select = document.getElementById('bookingService');
     const notes = document.getElementById('bookingNotes');
     if (select) {
-      const optExists = Array.from(select.options).some((o) => o.value === serviceValue);
-      select.value = optExists ? serviceValue : 'Multiple services / Full Hub';
+      select.value = Array.from(select.options).some((o) => o.value === serviceValue)
+        ? serviceValue
+        : 'Multiple services / Full Hub';
     }
-    if (customNote && notes) {
-      notes.value = customNote;
-    }
+    if (customNote && notes) notes.value = customNote;
     document.getElementById('bookingForm').classList.remove('hidden');
     document.getElementById('ticketPass').classList.add('hidden');
     document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => document.getElementById('clientName').focus({ preventScroll: true }), 650);
+    setTimeout(() => document.getElementById('clientName').focus({ preventScroll: true }), 550);
   }
 
   document.getElementById('applyBriefBtn').addEventListener('click', () => {
     const chosen = SERVICES.filter((s) => selectedServiceIds.has(s.id));
     const scale = SCALE_INFO[selectedScale];
     const svcVal = chosen.length === 1 ? chosen[0].fullName : 'Multiple services / Full Hub';
-    const note = `Shoot Planner Brief:\n• Services: ${chosen.map((c) => c.fullName).join(', ')}\n• Scale: ${scale.label}\n• Preferred Timeline: ${selectedTimeline}\n\nGoal / Story details: `;
+    const note = `15-Second Planner Brief:\n• Services: ${chosen.map((c) => c.fullName).join(', ')}\n• Scale: ${scale.label}\n• Preferred Timeline: ${selectedTimeline}\n\nGoal / Story details: `;
     prefillAndScrollToContact(svcVal, note);
     showToast('Your brief is loaded in the booking form!');
   });
@@ -810,7 +607,6 @@
 
   bookingForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-
     const honey = document.getElementById('formHoney');
     if (honey && honey.value.trim() !== '') return;
 
@@ -837,7 +633,6 @@
       ['Preferred Date', dateVal || 'Flexible / To discuss'],
       ['Notes', notes || 'Will share details on chat']
     ];
-
     lastTicketText = [
       `Vanakkam ${STUDIO_CONFIG.brandName}!`,
       `Premiere Inquiry Pass: ${refId}`,
@@ -860,11 +655,9 @@
       _captcha: 'false',
       _honey: ''
     };
-    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) {
-      payload._replyto = contact;
-    }
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload._replyto = contact;
 
-    const originalBtnText = submitBookingBtn.textContent;
+    const origText = submitBookingBtn.textContent;
     submitBookingBtn.disabled = true;
     submitBookingBtn.textContent = 'Sending your inquiry…';
 
@@ -875,10 +668,7 @@
     try {
       const response = await fetch(FORMSUBMIT_ENDPOINT, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)
       });
       const result = await response.json().catch(() => ({}));
@@ -898,12 +688,10 @@
       statusMessage = 'Could not reach the email service from this connection.';
     } finally {
       submitBookingBtn.disabled = false;
-      submitBookingBtn.textContent = originalBtnText;
+      submitBookingBtn.textContent = origText;
     }
 
-    const mailtoHref = `mailto:${STUDIO_CONFIG.email}?subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(lastTicketText)}`;
-    mailtoFallbackBtn.href = mailtoHref;
-
+    mailtoFallbackBtn.href = `mailto:${STUDIO_CONFIG.email}?subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(lastTicketText)}`;
     document.getElementById('ticketRef').textContent = refId;
     document.getElementById('ticketName').textContent = name;
     document.getElementById('ticketDetails').innerHTML = rows
@@ -921,47 +709,20 @@
       ticketStatus.textContent = `! One-time setup: ${statusMessage}`;
       ticketSub.textContent = 'Once activated, every Premiere Inquiry Pass arrives directly in your inbox.';
       mailtoFallbackBtn.classList.remove('hidden');
-      showToast('Check your email to activate FormSubmit!');
     } else {
       ticketStatus.className = 'ticket-status is-warn';
       ticketStatus.textContent = `! ${statusMessage} Use the button below to send straight from your email app.`;
-      ticketSub.textContent = 'Your Premiere Inquiry Pass is safely saved below—nothing was lost.';
+      ticketSub.textContent = 'Your Premiere Inquiry Pass is safely saved below.';
       mailtoFallbackBtn.classList.remove('hidden');
-      showToast('Premiere Inquiry Pass ready!');
     }
 
     bookingForm.classList.add('hidden');
     ticketPass.classList.remove('hidden');
   });
 
-  function escapeHTML(str) {
-    return String(str).replace(/[&<>"']/g, (ch) => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[ch]));
-  }
-
-  document.getElementById('copyTicketBtn').addEventListener('click', () => {
-    copyText(lastTicketText, 'Premiere Inquiry Pass copied!');
-  });
+  document.getElementById('copyTicketBtn').addEventListener('click', () => copyText(lastTicketText, 'Premiere Inquiry Pass copied!'));
   document.getElementById('newTicketBtn').addEventListener('click', () => {
     ticketPass.classList.add('hidden');
     bookingForm.classList.remove('hidden');
   });
-
-  /* ── Smooth Scroll Reveal Observer ────────────────────────────────── */
-  const revealTargets = document.querySelectorAll('.about-frame, .process-step, .planner-layout, .contact-frame');
-  revealTargets.forEach((el) => el.classList.add('reveal'));
-  if ('IntersectionObserver' in window && !liteMode) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.14 });
-    revealTargets.forEach((el) => io.observe(el));
-  } else {
-    revealTargets.forEach((el) => el.classList.add('visible'));
-  }
 })();
