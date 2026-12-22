@@ -403,41 +403,117 @@
 
   if (liteMode) applyMotionMode(true, false);
 
-  /* ── Build 7 Brand Story Frames Grid (Exact User Copy + 3D Icons) ── */
-  const storyFramesGrid = document.getElementById('storyFramesGrid');
-  STORY_FRAMES.forEach((f) => {
+  /* ── Build 7 Brand Story Frames as Interactive 3D Card Stage ─────── */
+  const storyFramesTrack = document.getElementById('storyFramesTrack');
+  const storyStageViewport = document.getElementById('storyStageViewport');
+  const storyDashes = document.getElementById('storyDashes');
+  const storyCounter = document.getElementById('storyCounter');
+  let activeStoryIdx = 0;
+
+  STORY_FRAMES.forEach((f, idx) => {
+    const dash = document.createElement('span');
+    dash.className = 'dash' + (idx === 0 ? ' active' : '');
+    storyDashes.appendChild(dash);
+
     const card = document.createElement('article');
-    card.className = 'story-frame-card' + (f.isClosing ? ' is-closing' : '');
+    card.className = 'story-3d-card' + (f.isClosing ? ' is-closing' : '');
     if (f.isClosing) {
       card.innerHTML = `
         <div>
-          <div class="story-frame-top" style="margin-bottom:8px;justify-content:flex-start;gap:12px;">
+          <div class="story-frame-top" style="margin-bottom:10px;">
             <div class="story-icon-3d" aria-hidden="true">${f.icon}</div>
-            <div>
-              <span class="story-frame-label">${escapeHTML(f.label)}</span>
-              <div class="vanakkam" style="display:block;margin:2px 0 0;">${escapeHTML(f.eyebrowTop)}</div>
-            </div>
+            <span class="story-frame-label">${escapeHTML(f.label)}</span>
           </div>
+          <span class="vanakkam" style="margin-bottom:4px;">${escapeHTML(f.eyebrowTop)}</span>
           <h3 class="story-frame-title">${escapeHTML(f.title)}</h3>
           <p class="story-frame-body">${escapeHTML(f.body)}</p>
         </div>
-        <div class="story-closing-cta">
-          <a href="#contact" class="btn btn-gold btn-lg">Contact us today</a>
-          <p class="story-closing-note">${escapeHTML(f.closingNote)}</p>
+        <div style="margin-top:16px;">
+          <a href="#contact" class="btn btn-gold btn-full">Contact us today</a>
+          <p class="story-closing-note" style="text-align:center;margin-top:8px;">${escapeHTML(f.closingNote)}</p>
         </div>
       `;
     } else {
       card.innerHTML = `
-        <div class="story-frame-top">
-          <div class="story-icon-3d" aria-hidden="true">${f.icon}</div>
-          <span class="story-frame-label">${escapeHTML(f.label)}</span>
+        <div>
+          <div class="story-frame-top">
+            <div class="story-icon-3d" aria-hidden="true">${f.icon}</div>
+            <span class="story-frame-label">${escapeHTML(f.label)}</span>
+          </div>
+          <h3 class="story-frame-title">${escapeHTML(f.title)}</h3>
+          <p class="story-frame-body">${escapeHTML(f.body)}</p>
         </div>
-        <h3 class="story-frame-title">${escapeHTML(f.title)}</h3>
-        <p class="story-frame-body">${escapeHTML(f.body)}</p>
+        <div class="story-3d-card-footer">
+          <span>THODAKKAM MEDIA</span>
+          <span>0${idx + 1} / 07</span>
+        </div>
       `;
     }
-    storyFramesGrid.appendChild(card);
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) return;
+      if (idx !== activeStoryIdx) goToStoryFrame(idx);
+    });
+    storyFramesTrack.appendChild(card);
   });
+
+  function updateStory3D() {
+    const cards = storyFramesTrack.querySelectorAll('.story-3d-card');
+    const total = STORY_FRAMES.length;
+    const compact = window.innerWidth < 720;
+    const stepX = compact ? 155 : 235;
+
+    cards.forEach((card, i) => {
+      let diff = i - activeStoryIdx;
+      if (diff > total / 2) diff -= total;
+      if (diff < -total / 2) diff += total;
+      const abs = Math.abs(diff);
+      const isCenter = diff === 0;
+      const tx = diff * stepX;
+      const tz = isCenter ? 80 : -90 - abs * 75;
+      const ry = diff * (compact ? -14 : -20);
+      const rz = diff * 1.8;
+      const scale = isCenter ? 1 : Math.max(0.7, 0.88 - abs * 0.08);
+      const opacity = abs > 3 ? 0 : isCenter ? 1 : Math.max(0.2, 0.72 - abs * 0.16);
+
+      card.classList.toggle('is-center', isCenter);
+      card.style.zIndex = String(30 - abs);
+      card.style.opacity = String(opacity);
+      card.style.transform = `translate(-50%, -50%) translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${scale})`;
+    });
+
+    storyDashes.querySelectorAll('.dash').forEach((d, i) => d.classList.toggle('active', i === activeStoryIdx));
+    storyCounter.textContent = `0${activeStoryIdx + 1} / 07`;
+  }
+
+  function goToStoryFrame(idx) {
+    activeStoryIdx = ((idx % STORY_FRAMES.length) + STORY_FRAMES.length) % STORY_FRAMES.length;
+    updateStory3D();
+  }
+
+  document.getElementById('storyPrevBtn').addEventListener('click', () => goToStoryFrame(activeStoryIdx - 1));
+  document.getElementById('storyNextBtn').addEventListener('click', () => goToStoryFrame(activeStoryIdx + 1));
+  storyStageViewport.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') goToStoryFrame(activeStoryIdx - 1);
+    if (e.key === 'ArrowRight') goToStoryFrame(activeStoryIdx + 1);
+  });
+
+  // Smooth touch/pointer swipe for the 3D 7-Frame Card Stage
+  let storyDragX = null;
+  storyStageViewport.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('a, button')) return;
+    storyDragX = e.clientX;
+  });
+  storyStageViewport.addEventListener('pointerup', (e) => {
+    if (storyDragX === null) return;
+    const dx = e.clientX - storyDragX;
+    if (dx > 40) goToStoryFrame(activeStoryIdx - 1);
+    else if (dx < -40) goToStoryFrame(activeStoryIdx + 1);
+    storyDragX = null;
+  });
+  storyStageViewport.addEventListener('pointercancel', () => { storyDragX = null; });
+
+  window.addEventListener('resize', updateStory3D, { passive: true });
+  updateStory3D();
 
   /* ── Service Detail Modal ─────────────────────────────────────────── */
   const serviceModal = document.getElementById('serviceModal');

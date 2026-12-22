@@ -87,10 +87,10 @@
   }
   </script>
 
-  <!-- Editorial Serif + Clean Geometric UI Fonts -->
+  <!-- Sleek Modern Cinematic Fonts: Syne (display) + Manrope (clean UI/body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -139,6 +139,14 @@
           </svg>
           <span class="motion-toggle-label" id="motionToggleLabel">Pause motion</span>
         </button>
+        <a href="#planner" class="btn btn-outline btn-sm btn-header-15s" title="Open Easy 15-Second Planner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="9.5" y="1.5" width="5" height="2.4" rx="1.2" fill="url(#gold3d)" />
+            <circle cx="12" cy="13.5" r="8.5" fill="#1a140c" stroke="url(#gold3d)" stroke-width="2" />
+            <text x="12" y="16.3" text-anchor="middle" fill="#ffe7a3" font-size="7.4" font-weight="800" font-family="Manrope, sans-serif">15s</text>
+          </svg>
+          <span>15s Planner</span>
+        </a>
         <a href="#contact" class="btn btn-gold btn-sm">Book a Shoot</a>
         <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
           <span></span>
@@ -149,7 +157,7 @@
   </header>
 
   <main id="top">
-    <!-- ══════════════ HERO — FULL-FIT CINEMATIC OPENING ══════════════ -->
+    <!-- ══════════════ HERO — FULL-FIT 3D CINEMATIC OPENING ══════════════ -->
     <section class="hero" aria-label="Thodakkam Media Hero">
       <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-vignette" aria-hidden="true"></div>
@@ -160,15 +168,22 @@
           <span class="eyebrow-muted">SERVICES &amp; PRODUCTION</span>
         </div>
 
-        <div class="hero-logo-stage" id="heroLogoStage">
-          <img
-            src="assets/tm-lockup.webp?v=2"
-            alt="Thodakkam Media metallic film-reel emblem — Every story has a beginning"
-            class="hero-lockup"
-            width="1200"
-            height="687"
-            loading="eager"
-          />
+        <!-- Subtle 3D perspective background words floating behind the metallic emblem -->
+        <div class="hero-3d-stage" id="hero3DStage">
+          <div class="hero-bg-3d-text" aria-hidden="true">
+            <span class="bg-word-top">CINEMA · STORIES</span>
+            <span class="bg-word-main">THODAKKAM</span>
+          </div>
+          <div class="hero-logo-stage" id="heroLogoStage">
+            <img
+              src="assets/tm-lockup.webp?v=2"
+              alt="Thodakkam Media metallic film-reel emblem — Every story has a beginning"
+              class="hero-lockup"
+              width="1200"
+              height="687"
+              loading="eager"
+            />
+          </div>
         </div>
 
         <h1 class="hero-title">
@@ -193,7 +208,7 @@
                 <rect x="9.5" y="1.5" width="5" height="2.4" rx="1.2" fill="url(#gold3d)" />
                 <circle cx="12" cy="13.5" r="8.5" fill="#1a140c" stroke="url(#gold3d)" stroke-width="2" />
                 <path d="M12 6.8a6.7 6.7 0 0 1 5.8 3.35" stroke="url(#goldFace)" stroke-width="1.6" stroke-linecap="round" />
-                <text x="12" y="16.2" text-anchor="middle" fill="#ffe7a3" font-size="7.4" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">15s</text>
+                <text x="12" y="16.2" text-anchor="middle" fill="#ffe7a3" font-size="7.4" font-weight="800" font-family="Manrope, sans-serif">15s</text>
               </svg>
             </span>
             Easy 15-Second Planner
@@ -281,7 +296,7 @@
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                     <rect x="9.5" y="1.5" width="5" height="2.4" rx="1.2" fill="url(#gold3d)" />
                     <circle cx="12" cy="13.5" r="8.5" fill="#1a140c" stroke="url(#gold3d)" stroke-width="2" />
-                    <text x="12" y="16.2" text-anchor="middle" fill="#ffe7a3" font-size="7.4" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">15s</text>
+                    <text x="12" y="16.2" text-anchor="middle" fill="#ffe7a3" font-size="7.4" font-weight="800" font-family="Manrope, sans-serif">15s</text>
                   </svg>
                 </span>
                 Easy 15-Second Planner
@@ -292,7 +307,7 @@
       </div>
     </section>
 
-    <!-- ══════════════ OUR BRAND STORY IN 7 FRAMES ══════════════ -->
+    <!-- ══════════════ OUR BRAND STORY IN 7 FRAMES (3D CARD STAGE) ══════════════ -->
     <section class="section deck-section" id="deck" aria-labelledby="deckHeading">
       <div class="container">
         <div class="section-header-center">
@@ -301,12 +316,31 @@
             Our story in <span class="gold-word">7 frames.</span>
           </h2>
           <p class="section-desc">
-            From one camera to a full creative hub — explore all seven frames below to see how we think, shoot and tell stories.
+            From one camera to a full creative hub — drag, swipe, click any side frame, or use the arrows to step through all seven frames.
           </p>
         </div>
 
-        <div class="story-frames-grid" id="storyFramesGrid" aria-label="Our brand story in 7 frames">
-          <!-- 7 editorial cards with 3D-style golden icons populated by app.js -->
+        <div class="story-3d-stage" id="storyStageViewport" tabindex="0" aria-label="Our brand story in 7 frames 3D carousel. Use left and right arrow keys to navigate.">
+          <div class="story-3d-track" id="storyFramesTrack">
+            <!-- 7 interactive 3D cards populated by app.js -->
+          </div>
+        </div>
+
+        <div class="story-3d-controls">
+          <button type="button" class="circle-nav-btn" id="storyPrevBtn" aria-label="Previous story frame">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5M11 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <div class="story-stage-meta">
+            <div class="progress-dashes" id="storyDashes" aria-hidden="true"></div>
+            <span class="stage-counter" id="storyCounter">01 / 07</span>
+          </div>
+          <button type="button" class="circle-nav-btn" id="storyNextBtn" aria-label="Next story frame">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </button>
         </div>
       </div>
     </section>
@@ -382,14 +416,14 @@
     <!-- ══════════════ EASY 15-SECOND PLANNER ══════════════ -->
     <section class="section planner-section" id="planner" aria-labelledby="plannerHeading">
       <div class="container">
-        <div class="section-header-split">
+        <div class="section-header-split planner-header">
           <div>
             <span class="planner-eyebrow-pill">
               <span class="icon-15s-badge" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                   <rect x="9.5" y="1.5" width="5" height="2.4" rx="1.2" fill="url(#gold3d)" />
                   <circle cx="12" cy="13.5" r="8.5" fill="#1a140c" stroke="url(#gold3d)" stroke-width="2" />
-                  <text x="12" y="16.2" text-anchor="middle" fill="#ffe7a3" font-size="7.4" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">15s</text>
+                  <text x="12" y="16.2" text-anchor="middle" fill="#ffe7a3" font-size="7.4" font-weight="800" font-family="Manrope, sans-serif">15s</text>
                 </svg>
               </span>
               EASY 15-SECOND PLANNER
@@ -400,6 +434,32 @@
             <p class="section-desc">
               Pick what you need and we will assemble a clean brief you can send straight to our team in one click.
             </p>
+          </div>
+
+          <!-- Sculpted 3D Metallic 15-Second Timer Model -->
+          <div class="planner-3d-showcase" aria-hidden="true">
+            <div class="timer3d-scene">
+              <div class="timer3d-orbit-ring"></div>
+              <div class="timer3d-crown"></div>
+              <div class="timer3d-body">
+                <div class="timer3d-bezel"></div>
+                <div class="timer3d-dial">
+                  <span class="timer3d-tick t1"></span>
+                  <span class="timer3d-tick t2"></span>
+                  <span class="timer3d-tick t3"></span>
+                  <span class="timer3d-tick t4"></span>
+                  <div class="timer3d-hand"></div>
+                  <div class="timer3d-readout">
+                    <strong>15</strong>
+                    <span>SEC</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="timer3d-caption">
+              <strong>Instant Shoot Brief</strong>
+              <span>3 quick clicks</span>
+            </div>
           </div>
         </div>
 
@@ -463,7 +523,7 @@
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
                   <rect x="9.5" y="1.5" width="5" height="2.4" rx="1.2" fill="#0b0906" />
                   <circle cx="12" cy="13.5" r="8.5" stroke="#0b0906" stroke-width="2" />
-                  <text x="12" y="16.2" text-anchor="middle" fill="#0b0906" font-size="7.4" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">15s</text>
+                  <text x="12" y="16.2" text-anchor="middle" fill="#0b0906" font-size="7.4" font-weight="800" font-family="Manrope, sans-serif">15s</text>
                 </svg>
               </span>
               Send This Brief to Book
@@ -704,10 +764,17 @@
         <a href="#services">Services</a>
         <a href="#about">About</a>
         <a href="#deck">Our Story</a>
-        <a href="#planner">15s Planner</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
         <a href="mailto:thodakkammedia@gmail.com">Email</a>
+        <a href="#planner" class="footer-15s-btn" title="Open Easy 15-Second Planner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="9.5" y="1.5" width="5" height="2.4" rx="1.2" fill="url(#gold3d)" />
+            <circle cx="12" cy="13.5" r="8.5" fill="#1a140c" stroke="url(#gold3d)" stroke-width="2" />
+            <text x="12" y="16.3" text-anchor="middle" fill="#ffe7a3" font-size="7.4" font-weight="800" font-family="Manrope, sans-serif">15s</text>
+          </svg>
+          <span>15s Planner</span>
+        </a>
       </div>
       <p class="footer-copy">&copy; 2026 Thodakkam Media. Crafted for unforgettable storytelling.</p>
     </div>
