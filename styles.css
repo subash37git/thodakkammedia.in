@@ -1074,18 +1074,38 @@ html.lite-mode .hero-logo-stage {
 }
 .info-label { display: block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
 .studio-info-item strong { display: block; font-size: 0.84rem; line-height: 1.38; }
-.social-pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.social-pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
 .social-pill {
-  padding: 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  min-height: 36px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(217, 164, 65, 0.34);
+  border: 1px solid rgba(217, 164, 65, 0.36);
   background: rgba(235, 185, 73, 0.08);
   color: var(--ink-primary);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
-.social-pill:hover { background: var(--gold); color: #0b0906; }
+.social-pill svg { flex-shrink: 0; }
+.social-pill.is-ig svg { color: #f58529; }
+.social-pill.is-fb svg { color: #4f9bff; }
+.social-pill:hover { transform: translateY(-1px); background: var(--gold); border-color: var(--gold); color: #0b0906; }
+.social-pill.is-ig:hover {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  border-color: transparent;
+  color: #fff;
+}
+.social-pill.is-ig:hover svg { color: #fff; }
+.social-pill.is-fb:hover {
+  background: #1877F2;
+  border-color: #1877F2;
+  color: #fff;
+}
+.social-pill.is-fb:hover svg { color: #fff; }
 .direct-hint { font-size: 0.8rem; color: var(--ink-muted); }
 
 /* Booking Form & Ticket */
@@ -1146,11 +1166,37 @@ html.lite-mode .hero-logo-stage {
 
 /* Footer */
 .site-footer { border-top: 1px solid rgba(217, 164, 65, 0.14); padding: 26px 0; background: #060504; }
-.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding-right: 84px; }
+@media (max-width: 620px) { .footer-inner { padding-right: 68px; } }
 .footer-brand { display: flex; align-items: center; gap: 10px; }
 .footer-brand p { margin: 2px 0 0; font-size: 0.78rem; color: var(--ink-muted); }
-.footer-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.84rem; color: var(--ink-secondary); }
+.footer-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 0.84rem; color: var(--ink-secondary); }
 .footer-links a:hover { color: var(--gold); }
+.footer-social-icons { display: inline-flex; align-items: center; gap: 8px; }
+.footer-social-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 164, 65, 0.36);
+  background: rgba(235, 185, 73, 0.08);
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.footer-social-btn.is-ig { color: #f58529; }
+.footer-social-btn.is-fb { color: #4f9bff; }
+.footer-social-btn:hover { transform: translateY(-2px); color: #fff; }
+.footer-social-btn.is-ig:hover {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  border-color: transparent;
+}
+.footer-social-btn.is-fb:hover {
+  background: #1877F2;
+  border-color: #1877F2;
+}
 .footer-copy { margin: 0; font-size: 0.78rem; color: var(--ink-subtle); }
 
 /* Service Modal */

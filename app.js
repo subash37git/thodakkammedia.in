@@ -14,10 +14,10 @@
     brandName: 'Thoodakkam Media',
     email: 'thodakkammedia@gmail.com',
     founderName: 'Founder & Creative Director',
-    phoneDisplay: '919080593794',
+    phoneDisplay: '+91 90805 93794',
     whatsappNumber: '919080593794',
-    instagramUrl: 'www.instagram.com/thodakkammedia_1/',
-    facebookUrl: '',
+    instagramUrl: 'https://www.instagram.com/thodakkammedia_1/',
+    facebookUrl: 'https://www.facebook.com/profile.php?id=61597449474947',
     serviceArea: 'On-location & studio shoots across Tamil Nadu',
     workingHours: 'Mon – Sat · 9:30 AM – 7:00 PM IST'
   };
@@ -252,13 +252,27 @@
   const waFloatBtn = document.getElementById('whatsappFloatBtn');
   if (waFloatBtn) waFloatBtn.addEventListener('click', handleWhatsAppClick);
 
-  document.getElementById('igQuickBtn').addEventListener('click', () => {
-    if (STUDIO_CONFIG.instagramUrl) window.open(STUDIO_CONFIG.instagramUrl, '_blank', 'noopener,noreferrer');
-    else copyText(DM_GROW_TEXT, 'Copied intro — add your Instagram URL in STUDIO_CONFIG.');
+  function handleInstagramClick() {
+    if (STUDIO_CONFIG.instagramUrl) {
+      window.open(STUDIO_CONFIG.instagramUrl, '_blank', 'noopener,noreferrer');
+    } else {
+      copyText(DM_GROW_TEXT, 'Copied intro — paste your Instagram link in STUDIO_CONFIG.instagramUrl (app.js line 19).');
+    }
+  }
+  function handleFacebookClick() {
+    if (STUDIO_CONFIG.facebookUrl) {
+      window.open(STUDIO_CONFIG.facebookUrl, '_blank', 'noopener,noreferrer');
+    } else {
+      copyText(DM_GROW_TEXT, 'Copied intro — paste your Facebook link in STUDIO_CONFIG.facebookUrl (app.js line 20).');
+    }
+  }
+  ['igQuickBtn', 'footerIgBtn'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', handleInstagramClick);
   });
-  document.getElementById('fbQuickBtn').addEventListener('click', () => {
-    if (STUDIO_CONFIG.facebookUrl) window.open(STUDIO_CONFIG.facebookUrl, '_blank', 'noopener,noreferrer');
-    else copyText(DM_GROW_TEXT, 'Copied intro — add your Facebook URL in STUDIO_CONFIG.');
+  ['fbQuickBtn', 'footerFbBtn'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', handleFacebookClick);
   });
 
   /* ── Subtle GPU-Only Cinematic Hero 3D Parallax ───────────────────── */
