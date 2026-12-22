@@ -2021,3 +2021,353 @@ html.lite-mode .hero-bg-3d-text {
   .bg-word-sub { display: none; }
 }
 
+/* ══════════════════════════════════════════════════════════════════════
+   v8 — SCULPTED 3D STEP ICONS, PASS WHATSAPP CTA & CAMERA CHAT BOX
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── 3D Sculpted Step Icons (How We Work) ─────────────────────────── */
+.step-icon-3d-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  perspective: 600px;
+}
+.process-step .step-icon-3d {
+  position: relative;
+  width: 66px;
+  height: 66px;
+  border-radius: 18px;
+  margin-bottom: 0;
+  background: linear-gradient(145deg, #2d2313 0%, #171108 55%, #0c0905 100%);
+  border: 1.5px solid rgba(235, 185, 73, 0.56);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 240, 195, 0.4),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.6),
+    0 12px 24px rgba(0, 0, 0, 0.68),
+    0 4px 0 rgba(120, 82, 18, 0.72);
+  transform: rotateX(12deg) rotateY(-12deg) translateZ(8px);
+  transition: transform 0.34s var(--ease), box-shadow 0.34s var(--ease), border-color 0.28s ease;
+  overflow: visible;
+}
+.process-step .step-icon-3d svg {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.65));
+}
+.step-icon-glow {
+  position: absolute;
+  inset: 6px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 224, 138, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+.process-step:hover .step-icon-3d {
+  border-color: var(--gold-bright);
+  transform: rotateX(0deg) rotateY(10deg) translateY(-5px) scale(1.06);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 244, 210, 0.55),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.5),
+    0 18px 32px rgba(0, 0, 0, 0.75),
+    0 6px 0 rgba(145, 100, 22, 0.85),
+    0 0 22px rgba(235, 185, 73, 0.28);
+}
+.step-badge-num {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(235, 185, 73, 0.38);
+  user-select: none;
+}
+html.lite-mode .process-step .step-icon-3d {
+  transform: none !important;
+}
+
+/* ── Premiere Inquiry Pass solid WhatsApp button ──────────────────── */
+.btn-whatsapp-solid {
+  background: linear-gradient(145deg, #2be370 0%, #1ea952 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #052010;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.26);
+}
+.btn-whatsapp-solid:hover {
+  background: #25D366;
+  color: #03150a;
+  transform: translateY(-1px);
+}
+
+/* ── Floating Dock (Camera Chat + WhatsApp stacked cleanly) ───────── */
+.floating-dock {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.floating-dock .whatsapp-float {
+  position: relative;
+  right: auto;
+  bottom: auto;
+}
+
+.camera-chat-float {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: linear-gradient(145deg, #2b2112 0%, #120e08 100%);
+  color: var(--gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 232, 168, 0.3),
+    0 12px 28px rgba(0, 0, 0, 0.65),
+    0 0 18px rgba(235, 185, 73, 0.2);
+  transition: transform 0.24s var(--ease), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+.camera-chat-float:hover {
+  transform: translateY(-3px) scale(1.06);
+  border-color: var(--gold-bright);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 240, 195, 0.45),
+    0 16px 34px rgba(0, 0, 0, 0.72),
+    0 0 24px rgba(235, 185, 73, 0.36);
+}
+.camera-chat-float:hover .wa-float-tooltip,
+.camera-chat-float:focus-visible .wa-float-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* ── Creative Studio Camera Chat Drawer Panel ─────────────────────── */
+.studio-chat-panel {
+  position: fixed;
+  right: 88px;
+  bottom: 20px;
+  z-index: 100;
+  width: min(356px, calc(100vw - 28px));
+  max-height: min(500px, calc(100svh - 90px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  border: 1px solid rgba(235, 185, 73, 0.48);
+  background: linear-gradient(165deg, #19140d 0%, #0d0a07 100%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.84), 0 0 28px rgba(235, 185, 73, 0.14);
+  overflow: hidden;
+  transform-origin: bottom right;
+  animation: chatPopIn 0.22s var(--ease);
+}
+@keyframes chatPopIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.chat-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 14px;
+  background: linear-gradient(180deg, rgba(235, 185, 73, 0.14) 0%, rgba(235, 185, 73, 0.04) 100%);
+  border-bottom: 1px solid rgba(235, 185, 73, 0.22);
+}
+.chat-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chat-cam-badge {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(235, 185, 73, 0.5);
+  background: #140f08;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 168, 0.25);
+}
+.chat-brand strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  color: var(--gold-bright);
+  line-height: 1.15;
+}
+.chat-brand > div > span {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.chat-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(235, 185, 73, 0.28);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.chat-close-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 140px;
+  max-height: 220px;
+}
+.chat-msg {
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.chat-msg.is-bot {
+  align-self: flex-start;
+  background: rgba(235, 185, 73, 0.09);
+  border: 1px solid rgba(235, 185, 73, 0.22);
+  color: var(--ink-primary);
+  border-bottom-left-radius: 4px;
+}
+.chat-msg.is-user {
+  align-self: flex-end;
+  background: var(--gold);
+  color: #0b0906;
+  font-weight: 600;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 12px 10px;
+}
+.chat-chip {
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(235, 185, 73, 0.34);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--gold-bright);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.chat-chip:hover {
+  background: var(--gold);
+  color: #0b0906;
+}
+
+.chat-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(235, 185, 73, 0.16);
+  background: rgba(0, 0, 0, 0.28);
+}
+.chat-input-row input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(235, 185, 73, 0.26);
+  background: #14110c;
+  color: var(--ink-primary);
+  font-size: 16px;
+  font-family: var(--font-sans);
+}
+.chat-input-row input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+.chat-send-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: none;
+  background: var(--gold);
+  color: #0b0906;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.chat-send-btn:hover { background: var(--gold-bright); }
+
+.chat-handoff-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  background: rgba(0, 0, 0, 0.4);
+  border-top: 1px solid rgba(235, 185, 73, 0.14);
+}
+.chat-handoff-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.chat-handoff-btn:hover { transform: translateY(-1px); opacity: 0.94; }
+.chat-handoff-btn.is-wa {
+  background: #25D366;
+  color: #062111;
+}
+.chat-handoff-btn.is-mail {
+  background: rgba(235, 185, 73, 0.14);
+  border-color: rgba(235, 185, 73, 0.45);
+  color: var(--gold-bright);
+}
+
+@media (max-width: 620px) {
+  .floating-dock {
+    right: 14px;
+    bottom: 14px;
+    gap: 10px;
+  }
+  .camera-chat-float,
+  .floating-dock .whatsapp-float {
+    width: 50px;
+    height: 50px;
+  }
+  .studio-chat-panel {
+    right: 14px;
+    bottom: 134px;
+    width: calc(100vw - 28px);
+  }
+}
+
+

@@ -88,10 +88,10 @@
       includesSummary: 'Photo and video coverage, highlight reel, edited gallery',
       turnaround: 'Highlight reel first, full gallery after',
       style: 'Candid, energetic, storytelling moments',
-      image: 'assets/work-04-events.webp?v=2',
-      video: 'assets/service-04-events.mp4?v=2',
+      image: 'assets/work-04-events.webp?v=3',
+      video: 'assets/service-04-events.mp4?v=3',
       includes: ['Photo and video coverage', 'Highlight reel', 'Edited gallery'],
-      idealFor: ['Weddings', 'Launches', 'Corporate events', 'Celebrations'],
+      idealFor: ['Concerts', 'Launches', 'Corporate events', 'Celebrations'],
       icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#gold3d)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="rgba(235,185,73,0.16)"/></svg>`
     },
     {
@@ -807,6 +807,17 @@
       submitBookingBtn.textContent = origText;
     }
 
+    const whatsappHref = STUDIO_CONFIG.whatsappNumber
+      ? `https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(lastTicketText)}`
+      : `https://wa.me/?text=${encodeURIComponent(lastTicketText)}`;
+    const whatsappPassBtn = document.getElementById('whatsappPassBtn');
+    if (whatsappPassBtn) {
+      whatsappPassBtn.href = whatsappHref;
+      whatsappPassBtn.title = STUDIO_CONFIG.whatsappNumber
+        ? 'Send this inquiry directly on WhatsApp'
+        : 'Opens WhatsApp with your full inquiry ready to send (add your WhatsApp number in app.js for direct routing)';
+    }
+
     mailtoFallbackBtn.href = `mailto:${STUDIO_CONFIG.email}?subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(lastTicketText)}`;
     document.getElementById('ticketRef').textContent = refId;
     document.getElementById('ticketName').textContent = name;
@@ -816,18 +827,18 @@
 
     if (delivered && !needsActivation) {
       ticketStatus.className = 'ticket-status is-sent';
-      ticketStatus.textContent = `✓ ${statusMessage}`;
-      ticketSub.textContent = `Your Premiere Inquiry Pass is on its way to ${STUDIO_CONFIG.brandName}.`;
+      ticketStatus.textContent = `✓ Emailed to ${STUDIO_CONFIG.email} · WhatsApp brief ready below`;
+      ticketSub.textContent = `Your Premiere Inquiry Pass is sent via email and ready to share on WhatsApp.`;
       mailtoFallbackBtn.classList.add('hidden');
-      showToast(`Inquiry sent to ${STUDIO_CONFIG.email}!`);
+      showToast(`Sent to ${STUDIO_CONFIG.email} — tap Send on WhatsApp too!`);
     } else if (needsActivation) {
       ticketStatus.className = 'ticket-status is-warn';
-      ticketStatus.textContent = `! One-time setup: ${statusMessage}`;
+      ticketStatus.textContent = `! One-time email setup: ${statusMessage} (WhatsApp button is ready now)`;
       ticketSub.textContent = 'Once activated, every Premiere Inquiry Pass arrives directly in your inbox.';
       mailtoFallbackBtn.classList.remove('hidden');
     } else {
       ticketStatus.className = 'ticket-status is-warn';
-      ticketStatus.textContent = `! ${statusMessage} Use the button below to send straight from your email app.`;
+      ticketStatus.textContent = `! ${statusMessage} Send directly via WhatsApp or your email app below.`;
       ticketSub.textContent = 'Your Premiere Inquiry Pass is safely saved below.';
       mailtoFallbackBtn.classList.remove('hidden');
     }
@@ -841,4 +852,112 @@
     ticketPass.classList.add('hidden');
     bookingForm.classList.remove('hidden');
   });
+
+  /* ── Creative Studio Camera Chat Box Controller ───────────────────── */
+  const chatToggleBtn = document.getElementById('chatToggleBtn');
+  const studioChatPanel = document.getElementById('studioChatPanel');
+  const chatCloseBtn = document.getElementById('chatCloseBtn');
+  const chatMessages = document.getElementById('chatMessages');
+  const chatForm = document.getElementById('chatForm');
+  const chatInput = document.getElementById('chatInput');
+  const chatQuickChips = document.getElementById('chatQuickChips');
+  const chatToWaBtn = document.getElementById('chatToWaBtn');
+  const chatToEmailBtn = document.getElementById('chatToEmailBtn');
+  let lastUserChatText = '';
+
+  function appendChatMsg(text, sender) {
+    if (!chatMessages) return;
+    const div = document.createElement('div');
+    div.className = `chat-msg ${sender === 'user' ? 'is-user' : 'is-bot'}`;
+    div.textContent = text;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function getStudioReply(raw) {
+    const q = raw.toLowerCase();
+    if (/concert|music|stage|event|launch|corporate|festival/.test(q)) {
+      return 'We cover live concerts, stage shows, corporate events, and grand launches with multi-cam photo + video, highlight reels, and edited galleries. Tap "Send to Email Form" or "Send via WhatsApp" to share your event date!';
+    }
+    if (/price|cost|rate|quote|budget|charge|fee/.test(q)) {
+      return 'Every quote is tailored to shoot days, crew, and deliverables with zero hidden fees. Share a quick 1-line brief via WhatsApp or the Email Form and we will send your transparent quote!';
+    }
+    if (/turnaround|time|long|deliver|days|fast/.test(q)) {
+      return 'Product photography typically delivers in 5–7 working days after the shoot. Cinema films, documentaries, and concert highlight reels follow a timeline agreed clearly in your quote.';
+    }
+    if (/service|do you|offer|what|cinema|documentary|product|marketing/.test(q)) {
+      return 'Our 5 core services: 01 Cinema-quality shoots, 02 Documentary films, 03 Product photography, 04 Grand events & concerts, and 05 Targeted digital marketing — all under one creative team.';
+    }
+    if (/where|city|location|tamil|chennai|coimbatore|madurai|travel/.test(q)) {
+      return 'We handle on-location and studio shoots across Tamil Nadu! Just let us know your city and preferred shoot month.';
+    }
+    if (/book|email|whatsapp|contact|call/.test(q)) {
+      return `Use the quick buttons below to jump straight to WhatsApp or pre-fill our booking form (sent to ${STUDIO_CONFIG.email}).`;
+    }
+    return 'Vanakkam! Thanks for reaching out. Tap "Send via WhatsApp" or "Send to Email Form" below so our director can reply personally with ideas, availability, and a quote.';
+  }
+
+  function setChatOpen(open) {
+    if (!studioChatPanel || !chatToggleBtn) return;
+    studioChatPanel.classList.toggle('hidden', !open);
+    chatToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && chatInput) setTimeout(() => chatInput.focus({ preventScroll: true }), 120);
+  }
+
+  if (chatToggleBtn && studioChatPanel) {
+    chatToggleBtn.addEventListener('click', () => {
+      setChatOpen(studioChatPanel.classList.contains('hidden'));
+    });
+  }
+  if (chatCloseBtn) chatCloseBtn.addEventListener('click', () => setChatOpen(false));
+
+  if (chatQuickChips) {
+    chatQuickChips.addEventListener('click', (e) => {
+      const chip = e.target.closest('.chat-chip');
+      if (!chip) return;
+      const query = chip.getAttribute('data-query') || chip.textContent;
+      const display = chip.textContent.trim();
+      lastUserChatText = display;
+      appendChatMsg(display, 'user');
+      setTimeout(() => appendChatMsg(getStudioReply(query), 'bot'), 220);
+    });
+  }
+
+  if (chatForm && chatInput) {
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = chatInput.value.trim();
+      if (!val) return;
+      lastUserChatText = val;
+      appendChatMsg(val, 'user');
+      chatInput.value = '';
+      setTimeout(() => appendChatMsg(getStudioReply(val), 'bot'), 220);
+    });
+  }
+
+  if (chatToWaBtn) {
+    chatToWaBtn.addEventListener('click', () => {
+      const msg = lastUserChatText
+        ? `Vanakkam Thodakkam Media! ${lastUserChatText}`
+        : DM_GROW_TEXT;
+      const url = STUDIO_CONFIG.whatsappNumber
+        ? `https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  if (chatToEmailBtn) {
+    chatToEmailBtn.addEventListener('click', () => {
+      const notesEl = document.getElementById('bookingNotes');
+      if (notesEl && lastUserChatText) notesEl.value = lastUserChatText;
+      setChatOpen(false);
+      const nameInput = document.getElementById('clientName');
+      if (nameInput) {
+        nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => nameInput.focus({ preventScroll: true }), 420);
+      }
+      showToast('Added your message to the Email + WhatsApp form!');
+    });
+  }
 })();
