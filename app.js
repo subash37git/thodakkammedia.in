@@ -294,8 +294,6 @@
 
   const whatsappBtn = document.getElementById('whatsappCtaBtn');
   if (whatsappBtn) whatsappBtn.addEventListener('click', handleWhatsAppClick);
-  const dmGrowBtn = document.getElementById('dmGrowQuickBtn');
-  if (dmGrowBtn) dmGrowBtn.addEventListener('click', () => copyText(DM_GROW_TEXT, 'Copied "DM GROW" message!'));
 
   document.getElementById('igQuickBtn').addEventListener('click', () => {
     if (STUDIO_CONFIG.instagramUrl) {
@@ -403,7 +401,7 @@
           muted
           loop
           playsinline
-          preload="metadata"
+          preload="auto"
           aria-label="${escapeHTML(s.fullName)} sample preview reel"
         ></video>
         <div class="svc-video-scrim" aria-hidden="true"></div>
@@ -458,6 +456,18 @@
     card.id = `service-card-${s.id}`;
     card.innerHTML = buildServiceVideoCardHTML(s);
     servicesVideoGrid.appendChild(card);
+
+    // Ensure DOM autoplay properties are explicitly set for Safari/Chrome after innerHTML injection
+    const vid = card.querySelector('video');
+    if (vid) {
+      vid.muted = true;
+      vid.defaultMuted = true;
+      vid.playsInline = true;
+      vid.loop = true;
+      if (!liteMode) {
+        vid.play().catch(() => {});
+      }
+    }
   });
 
   function attachSwipe(el, onPrev, onNext) {
@@ -939,7 +949,7 @@
   });
 
   /* ── Smooth Scroll Reveal Observer ────────────────────────────────── */
-  const revealTargets = document.querySelectorAll('.hub-frame, .about-frame, .process-step, .planner-layout, .contact-frame');
+  const revealTargets = document.querySelectorAll('.about-frame, .process-step, .planner-layout, .contact-frame');
   revealTargets.forEach((el) => el.classList.add('reveal'));
   if ('IntersectionObserver' in window && !liteMode) {
     const io = new IntersectionObserver((entries) => {
