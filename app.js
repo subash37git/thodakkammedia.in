@@ -37,8 +37,8 @@
       includesSummary: 'Concept, scripting, shoot day, colour grading, edit, final delivery',
       turnaround: 'Discussed after the brief',
       style: 'Cinematic lighting, smooth camera movement, a filmic colour look',
-      image: 'assets/work-01-cinema.webp',
-      video: 'assets/service-01-cinema.mp4',
+      image: 'assets/work-01-cinema.webp?v=2',
+      video: 'assets/service-01-cinema.mp4?v=2',
       includes: ['Concept', 'Scripting', 'Shoot day', 'Colour grading', 'Edit', 'Final delivery'],
       idealFor: ['Brand films', 'Ads', 'Product teasers', 'Launch videos'],
       icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#gold3d)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/><circle cx="6.5" cy="3.5" r="1.5"/><circle cx="11.5" cy="3.5" r="1.5"/></svg>`
@@ -54,8 +54,8 @@
       includesSummary: 'Research, interviews, shoot, edit, sound, release version',
       turnaround: 'Depends on length; agreed in the quote',
       style: 'Real, human and story-led',
-      image: 'assets/work-02-documentary.webp',
-      video: 'assets/service-02-documentary.mp4',
+      image: 'assets/work-02-documentary.webp?v=2',
+      video: 'assets/service-02-documentary.mp4?v=2',
       includes: ['Research', 'Interviews', 'Shoot', 'Edit', 'Sound', 'Release version'],
       idealFor: ['Brand stories', 'Institutions', 'Community and personal stories'],
       icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#gold3d)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4l2 5M14 4l2 5"/><polygon points="10,12 15,14.5 10,17" fill="url(#goldFace)" stroke="none"/></svg>`
@@ -71,8 +71,8 @@
       includesSummary: 'Styling, lighting, shoot, retouching, web and social sizes',
       turnaround: 'Typical delivery is 5–7 working days after the shoot',
       style: 'Clean, crisp, true-to-colour',
-      image: 'assets/work-03-product.webp',
-      video: 'assets/service-03-product.mp4',
+      image: 'assets/work-03-product.webp?v=2',
+      video: 'assets/service-03-product.mp4?v=2',
       includes: ['Styling', 'Lighting', 'Shoot', 'Retouching', 'Web and social sizes'],
       idealFor: ['Online stores', 'Catalogues', 'Packaging', 'Social posts'],
       icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#gold3d)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`
@@ -974,4 +974,39 @@
       showToast('Added your message to the Email + WhatsApp form!');
     });
   }
+
+  /* ── Opening Film Lightbox Modal Controller ───────────────────────── */
+  const watchIntroBtn = document.getElementById('watchIntroBtn');
+  const introModal = document.getElementById('introModal');
+  const introModalCloseBtn = document.getElementById('introModalCloseBtn');
+  const introVideoPlayer = document.getElementById('introVideoPlayer');
+
+  function openIntroModal() {
+    if (!introModal) return;
+    introModal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    if (introVideoPlayer) {
+      introVideoPlayer.currentTime = 0;
+      introVideoPlayer.muted = true;
+      introVideoPlayer.play().catch(() => {});
+    }
+  }
+  function closeIntroModal() {
+    if (!introModal) return;
+    introModal.classList.add('hidden');
+    document.body.style.overflow = '';
+    if (introVideoPlayer) introVideoPlayer.pause();
+  }
+  if (watchIntroBtn) watchIntroBtn.addEventListener('click', openIntroModal);
+  if (introModalCloseBtn) introModalCloseBtn.addEventListener('click', closeIntroModal);
+  if (introModal) {
+    introModal.addEventListener('click', (e) => {
+      if (e.target === introModal) closeIntroModal();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && introModal && !introModal.classList.contains('hidden')) {
+      closeIntroModal();
+    }
+  });
 })();

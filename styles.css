@@ -1744,6 +1744,7 @@ html, body { overflow-x: clip; }
   padding: 22px clamp(20px, 3vw, 36px) 22px;
 }
 .hero-bottom-bar {
+  padding-left: 74px;
   padding-right: 74px;
 }
 
@@ -2416,4 +2417,383 @@ html.lite-mode .process-step .step-icon-3d {
   }
 }
 
+/* ── Watch Intro Button & Fullscreen Studio Opening Film Modal ────── */
+.btn-watch-intro {
+  border-color: rgba(235, 185, 73, 0.56);
+  background: rgba(235, 185, 73, 0.08);
+  color: var(--gold-bright);
+}
+.btn-watch-intro:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0b0906;
+}
+.intro-modal-panel {
+  position: relative;
+  width: min(920px, 100%);
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(235, 185, 73, 0.45);
+  background: linear-gradient(165deg, #17120b 0%, #090705 100%);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.88), 0 0 40px rgba(235, 185, 73, 0.14);
+}
+.intro-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-right: 44px;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+.intro-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--gold-border);
+  background: #080705;
+}
+.intro-video-wrap video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   v9 — COMPACT CARD FOOTER, LEFT 3D BLINKING CHAT, RIGHT BLINKING WA,
+        & AMBIENT DRIFTING CINEMA ICONS ACROSS ALL SECTIONS
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Ambient Drifting Cinema Objects & Icons (Header → Footer) ────── */
+.cinema-ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* Keep header above ambient layer; let section wrappers reveal icons gently */
+.site-header { z-index: 60; }
+main { position: relative; z-index: 2; }
+main > section > .container,
+.site-footer > .container { position: relative; z-index: 2; }
+.services-section { background: rgba(10, 9, 6, 0.78); }
+.about-section { background: rgba(8, 7, 5, 0.76); }
+.deck-section { background: rgba(11, 9, 7, 0.78); }
+.process-section { background: rgba(8, 7, 5, 0.78); }
+.planner-section { background: rgba(11, 9, 6, 0.78); }
+.faq-section { background: rgba(8, 7, 5, 0.78); }
+.contact-section { background: rgba(8, 7, 5, 0.78); }
+.site-footer {
+  position: relative;
+  z-index: 2;
+  background: rgba(6, 5, 4, 0.8);
+  padding: 20px 0 24px;
+}
+
+/* Subtle moving vertical 35mm sprocket strips along far screen edges */
+.ambient-sprocket-rail {
+  position: absolute;
+  top: -80px;
+  bottom: -80px;
+  width: 14px;
+  opacity: 0.2;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(235, 185, 73, 0.8) 0 12px,
+    transparent 12px 34px
+  );
+  animation: sprocketDrift 18s linear infinite;
+}
+.ambient-sprocket-rail.left { left: 8px; }
+.ambient-sprocket-rail.right { right: 8px; animation-direction: reverse; }
+@keyframes sprocketDrift {
+  from { transform: translateY(0); }
+  to { transform: translateY(34px); }
+}
+
+.ambient-icon {
+  position: absolute;
+  color: rgba(235, 185, 73, 0.28);
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 10px rgba(235, 185, 73, 0.18));
+}
+.contact-form-wrap,
+.booking-form {
+  min-width: 0;
+  max-width: 100%;
+}
+#submitBookingBtn {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
+  padding: 12px 18px;
+}
+.ambient-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ai-1  { top: 10%; left: 3%;   width: 44px; height: 44px; animation: iconFloatA 16s ease-in-out infinite alternate; }
+.ai-2  { top: 20%; right: 4%;  width: 56px; height: 56px; animation: iconSpinSlow 28s linear infinite; }
+.ai-3  { top: 38%; left: 5%;   width: 40px; height: 40px; animation: iconFloatB 19s ease-in-out infinite alternate; }
+.ai-4  { top: 52%; right: 3%;  width: 48px; height: 48px; animation: iconSpinSlow 32s linear infinite reverse; }
+.ai-5  { top: 14%; left: 48%;  width: 26px; height: 26px; opacity: 0.65; animation: iconTwinkle 5.5s ease-in-out infinite; }
+.ai-6  { top: 68%; left: 3%;   width: 46px; height: 46px; animation: iconFloatA 21s ease-in-out infinite alternate-reverse; }
+.ai-7  { top: 82%; right: 6%;  width: 34px; height: 34px; animation: iconFloatB 17s ease-in-out infinite alternate; }
+.ai-8  { top: 30%; right: 16%; width: 32px; height: 32px; opacity: 0.6; animation: iconFloatA 18s ease-in-out infinite alternate; }
+.ai-9  { top: 74%; left: 22%;  width: 38px; height: 38px; opacity: 0.55; animation: iconSpinSlow 24s linear infinite; }
+.ai-10 { top: 88%; left: 7%;   width: 42px; height: 42px; animation: iconFloatB 22s ease-in-out infinite alternate-reverse; }
+
+@keyframes iconFloatA {
+  0%   { transform: translate3d(0, 0, 0) rotate(-6deg); opacity: 0.55; }
+  50%  { opacity: 0.95; }
+  100% { transform: translate3d(18px, -28px, 0) rotate(10deg); opacity: 0.6; }
+}
+@keyframes iconFloatB {
+  0%   { transform: translate3d(0, 0, 0) rotate(6deg); opacity: 0.5; }
+  50%  { opacity: 0.9; }
+  100% { transform: translate3d(-16px, -24px, 0) rotate(-10deg); opacity: 0.58; }
+}
+@keyframes iconSpinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes iconTwinkle {
+  0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.35; }
+  50%      { transform: scale(1.22) rotate(24deg); opacity: 0.95; }
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(235, 185, 73, 0.22) 0%, transparent 70%);
+  animation: orbDrift 20s ease-in-out infinite alternate;
+}
+.ao-1 { top: 18%; left: 10%; width: 140px; height: 140px; }
+.ao-2 { top: 55%; right: 8%; width: 180px; height: 180px; animation-duration: 24s; animation-direction: alternate-reverse; }
+.ao-3 { top: 78%; left: 42%; width: 130px; height: 130px; animation-duration: 22s; }
+.ao-4 { top: 38%; left: 74%; width: 110px; height: 110px; animation-duration: 18s; animation-direction: alternate-reverse; }
+@keyframes orbDrift {
+  from { transform: translate3d(-14px, 10px, 0) scale(0.95); opacity: 0.32; }
+  to   { transform: translate3d(18px, -22px, 0) scale(1.08); opacity: 0.62; }
+}
+
+html.lite-mode .cinema-ambient-bg { display: none !important; }
+
+/* ── Compact Card-Sized Footer ────────────────────────────────────── */
+.footer-card {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 22px 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(235, 185, 73, 0.3);
+  background: linear-gradient(155deg, rgba(22, 18, 12, 0.94) 0%, rgba(10, 8, 6, 0.96) 100%);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 232, 168, 0.14);
+}
+.footer-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.footer-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.footer-card-bottom {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(217, 164, 65, 0.14);
+  text-align: center;
+}
+.footer-card .footer-brand p {
+  font-size: 0.72rem;
+}
+.footer-card .footer-links {
+  gap: 14px;
+  font-size: 0.82rem;
+}
+.footer-card .footer-15s-btn {
+  min-height: 36px;
+  padding: 5px 12px;
+  font-size: 0.76rem;
+}
+.footer-card .footer-social-btn {
+  width: 34px;
+  height: 34px;
+}
+
+/* ── Left Corner: Sculpted 3D Blinking Studio Camera Chat ─────────── */
+.camera-chat-float.is-left-3d {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  right: auto;
+  z-index: 98;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  border: 2px solid var(--gold);
+  background: linear-gradient(145deg, #352815 0%, #171209 55%, #0c0905 100%);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 240, 195, 0.5),
+    inset 0 -5px 10px rgba(0, 0, 0, 0.65),
+    0 5px 0 rgba(125, 86, 18, 0.85),
+    0 14px 30px rgba(0, 0, 0, 0.76),
+    0 0 22px rgba(235, 185, 73, 0.32);
+  transform: perspective(500px) rotateX(10deg) rotateY(8deg);
+  animation: cam3DBlink 2.2s ease-in-out infinite;
+}
+.camera-chat-float.is-left-3d::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 22px;
+  border: 2px solid rgba(235, 185, 73, 0.75);
+  animation: ringPulseGold 2s ease-out infinite;
+  pointer-events: none;
+}
+.chat-live-dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ffcf56;
+  border: 2px solid #0b0906;
+  box-shadow: 0 0 10px #ffcf56;
+  animation: liveDotBlink 1.15s ease-in-out infinite;
+  pointer-events: none;
+}
+.camera-chat-float.is-left-3d:hover {
+  transform: perspective(500px) rotateX(0deg) rotateY(0deg) translateY(-4px) scale(1.07);
+}
+.tooltip-right {
+  left: calc(100% + 14px);
+  right: auto;
+  transform: translateY(-50%) translateX(-6px);
+}
+.camera-chat-float.is-left-3d:hover .tooltip-right,
+.camera-chat-float.is-left-3d:focus-visible .tooltip-right {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+@keyframes cam3DBlink {
+  0%, 100% { border-color: #d9a441; box-shadow: inset 0 2px 2px rgba(255,240,195,0.45), inset 0 -5px 10px rgba(0,0,0,0.65), 0 5px 0 rgba(125,86,18,0.85), 0 14px 30px rgba(0,0,0,0.76), 0 0 16px rgba(235,185,73,0.28); }
+  50%      { border-color: #fff0b8; box-shadow: inset 0 2px 3px rgba(255,248,220,0.65), inset 0 -5px 10px rgba(0,0,0,0.6), 0 5px 0 rgba(155,108,24,0.92), 0 14px 32px rgba(0,0,0,0.78), 0 0 32px rgba(255,212,102,0.58); }
+}
+@keyframes ringPulseGold {
+  0%   { transform: scale(0.96); opacity: 0.85; }
+  100% { transform: scale(1.32); opacity: 0; }
+}
+@keyframes liveDotBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.28; transform: scale(0.8); }
+}
+
+/* Open Studio Chat Drawer cleanly anchored on LEFT side above 3D camera button */
+.studio-chat-panel {
+  left: 20px;
+  right: auto;
+  bottom: 94px;
+  transform-origin: bottom left;
+}
+
+/* ── Right Corner: Blinking Pulsing WhatsApp Icon ─────────────────── */
+.whatsapp-float.is-right-blink {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 98;
+  width: 58px;
+  height: 58px;
+  animation: waGlowBlink 2s ease-in-out infinite;
+}
+.whatsapp-float.is-right-blink::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px solid rgba(37, 211, 102, 0.85);
+  animation: ringPulseGreen 1.9s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes waGlowBlink {
+  0%, 100% { box-shadow: 0 12px 28px rgba(0,0,0,0.62), 0 0 18px rgba(37,211,102,0.32); border-color: rgba(235,185,73,0.5); }
+  50%      { box-shadow: 0 12px 30px rgba(0,0,0,0.66), 0 0 36px rgba(37,211,102,0.72); border-color: #fff0bd; }
+}
+@keyframes ringPulseGreen {
+  0%   { transform: scale(0.96); opacity: 0.85; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
+/* Pause blinking/rings politely in Lite / Reduced-Motion mode */
+html.lite-mode .camera-chat-float.is-left-3d,
+html.lite-mode .camera-chat-float.is-left-3d::before,
+html.lite-mode .chat-live-dot,
+html.lite-mode .whatsapp-float.is-right-blink,
+html.lite-mode .whatsapp-float.is-right-blink::before {
+  animation: none !important;
+}
+
+@media (max-width: 820px) {
+  .footer-card-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .footer-links {
+    justify-content: center;
+  }
+  .footer-card-actions {
+    justify-content: center;
+  }
+  .ambient-sprocket-rail { display: none; }
+}
+
+@media (max-width: 620px) {
+  .site-footer {
+    padding-bottom: 84px;
+  }
+  .camera-chat-float.is-left-3d {
+    left: 14px;
+    bottom: 14px;
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+  }
+  .whatsapp-float.is-right-blink {
+    right: 14px;
+    bottom: 14px;
+    width: 52px;
+    height: 52px;
+  }
+  .studio-chat-panel {
+    left: 14px;
+    right: 14px;
+    bottom: 78px;
+    width: auto;
+  }
+  .ambient-icon { opacity: 0.4; }
+  .ai-8, .ai-9 { display: none; }
+  /* Give Hero bottom bar space from BOTH left & right corner floating icons on mobile */
+  .hero-bottom-bar {
+    padding-left: 64px;
+    padding-right: 64px;
+    justify-content: center;
+  }
+  .hero-bottom-bar .progress-dashes {
+    display: none;
+  }
+}
 
