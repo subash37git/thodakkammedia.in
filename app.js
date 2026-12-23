@@ -326,6 +326,7 @@
       if (liteMode || !visibleVideos.has(vid)) {
         vid.pause();
       } else {
+        if (typeof ensureVideoSrc === 'function') ensureVideoSrc(vid);
         vid.muted = true;
         vid.play().catch(() => {});
       }
@@ -368,19 +369,29 @@
   const serviceTabsEl = document.getElementById('serviceTabs');
   const servicesVideoGrid = document.getElementById('servicesVideoGrid');
 
+  function ensureVideoSrc(vid) {
+    if (vid && !vid.getAttribute('src') && vid.dataset.src) {
+      vid.src = vid.dataset.src;
+      vid.load();
+    }
+  }
+
   const videoObserver = 'IntersectionObserver' in window
     ? new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           const vid = entry.target;
           if (entry.isIntersecting) {
             visibleVideos.add(vid);
-            if (!liteMode) vid.play().catch(() => {});
+            if (!liteMode) {
+              ensureVideoSrc(vid);
+              vid.play().catch(() => {});
+            }
           } else {
             visibleVideos.delete(vid);
             vid.pause();
           }
         });
-      }, { threshold: 0.2 })
+      }, { rootMargin: '220px 0px', threshold: 0.05 })
     : null;
 
   SERVICES.forEach((s, idx) => {
@@ -407,12 +418,12 @@
       <div class="svc-video-media">
         <video
           class="svc-card-video"
-          src="${s.video}"
+          data-src="${s.video}"
           poster="${s.image}"
           muted
           loop
           playsinline
-          preload="metadata"
+          preload="none"
           aria-label="${escapeHTML(s.fullName)} sample preview reel"
         ></video>
         <div class="svc-video-scrim" aria-hidden="true"></div>
@@ -471,9 +482,18 @@
 
     const card = document.createElement('article');
     card.className = 'story-3d-card' + (f.isClosing ? ' is-closing' : '');
+    const frameNum = `0${idx + 1}`;
+    const cornerTicks = `
+      <span class="card3d-corner tl" aria-hidden="true"></span>
+      <span class="card3d-corner tr" aria-hidden="true"></span>
+      <span class="card3d-corner bl" aria-hidden="true"></span>
+      <span class="card3d-corner br" aria-hidden="true"></span>
+      <span class="card3d-watermark" aria-hidden="true">${frameNum}</span>
+      <span class="card3d-sheen" aria-hidden="true"></span>
+    `;
     if (f.isClosing) {
-      card.innerHTML = `
-        <div>
+      card.innerHTML = `${cornerTicks}
+        <div class="card3d-content">
           <div class="story-frame-top" style="margin-bottom:10px;">
             <div class="story-icon-3d" aria-hidden="true">${f.icon}</div>
             <span class="story-frame-label">${escapeHTML(f.label)}</span>
@@ -482,14 +502,14 @@
           <h3 class="story-frame-title">${escapeHTML(f.title)}</h3>
           <p class="story-frame-body">${escapeHTML(f.body)}</p>
         </div>
-        <div style="margin-top:16px;">
+        <div class="card3d-content" style="margin-top:16px;">
           <a href="#contact" class="btn btn-gold btn-full">Contact us today</a>
           <p class="story-closing-note" style="text-align:center;margin-top:8px;">${escapeHTML(f.closingNote)}</p>
         </div>
       `;
     } else {
-      card.innerHTML = `
-        <div>
+      card.innerHTML = `${cornerTicks}
+        <div class="card3d-content">
           <div class="story-frame-top">
             <div class="story-icon-3d" aria-hidden="true">${f.icon}</div>
             <span class="story-frame-label">${escapeHTML(f.label)}</span>
@@ -497,9 +517,9 @@
           <h3 class="story-frame-title">${escapeHTML(f.title)}</h3>
           <p class="story-frame-body">${escapeHTML(f.body)}</p>
         </div>
-        <div class="story-3d-card-footer">
+        <div class="story-3d-card-footer card3d-content">
           <span>THODAKKAM MEDIA</span>
-          <span>0${idx + 1} / 07</span>
+          <span>${frameNum} / 07</span>
         </div>
       `;
     }
@@ -734,8 +754,9 @@
   const ticketSub = document.getElementById('ticketSub');
   const mailtoFallbackBtn = document.getElementById('mailtoFallbackBtn');
   let lastTicketText = '';
+  let activeSubmitSeq = 0;
 
-  bookingForm.addEventListener('submit', async (e) => {
+  bookingForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const honey = document.getElementById('formHoney');
     if (honey && honey.value.trim() !== '') return;
@@ -787,40 +808,6 @@
     };
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload._replyto = contact;
 
-    const origText = submitBookingBtn.textContent;
-    submitBookingBtn.disabled = true;
-    submitBookingBtn.textContent = 'Sending your inquiry…';
-
-    let delivered = false;
-    let statusMessage = '';
-    let needsActivation = false;
-
-    try {
-      const response = await fetch(FORMSUBMIT_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const result = await response.json().catch(() => ({}));
-      const msg = String(result.message || '');
-      if (response.ok && (result.success === 'true' || result.success === true || !('success' in result))) {
-        delivered = true;
-        if (/activate|confirm/i.test(msg)) {
-          needsActivation = true;
-          statusMessage = `Check ${STUDIO_CONFIG.email} and click "Activate Form" once to finish setup.`;
-        } else {
-          statusMessage = `Emailed directly to ${STUDIO_CONFIG.email}`;
-        }
-      } else {
-        statusMessage = msg || 'Could not reach the email service right now.';
-      }
-    } catch (_) {
-      statusMessage = 'Could not reach the email service from this connection.';
-    } finally {
-      submitBookingBtn.disabled = false;
-      submitBookingBtn.textContent = origText;
-    }
-
     const whatsappHref = STUDIO_CONFIG.whatsappNumber
       ? `https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(lastTicketText)}`
       : `https://wa.me/?text=${encodeURIComponent(lastTicketText)}`;
@@ -839,26 +826,58 @@
       .map(([k, v]) => `<div class="ticket-row"><span>${k}</span><strong>${escapeHTML(v)}</strong></div>`)
       .join('');
 
-    if (delivered && !needsActivation) {
-      ticketStatus.className = 'ticket-status is-sent';
-      ticketStatus.textContent = `✓ Emailed to ${STUDIO_CONFIG.email} · WhatsApp brief ready below`;
-      ticketSub.textContent = `Your Premiere Inquiry Pass is sent via email and ready to share on WhatsApp.`;
-      mailtoFallbackBtn.classList.add('hidden');
-      showToast(`Sent to ${STUDIO_CONFIG.email} — tap Send on WhatsApp too!`);
-    } else if (needsActivation) {
-      ticketStatus.className = 'ticket-status is-warn';
-      ticketStatus.textContent = `! One-time email setup: ${statusMessage} (WhatsApp button is ready now)`;
-      ticketSub.textContent = 'Once activated, every Premiere Inquiry Pass arrives directly in your inbox.';
-      mailtoFallbackBtn.classList.remove('hidden');
-    } else {
-      ticketStatus.className = 'ticket-status is-warn';
-      ticketStatus.textContent = `! ${statusMessage} Send directly via WhatsApp or your email app below.`;
-      ticketSub.textContent = 'Your Premiere Inquiry Pass is safely saved below.';
-      mailtoFallbackBtn.classList.remove('hidden');
-    }
-
+    // Show Premiere Inquiry Pass immediately (zero waiting lag!) while email sends in background
+    ticketStatus.className = 'ticket-status is-sent';
+    ticketStatus.textContent = `Sending email to ${STUDIO_CONFIG.email}… (WhatsApp is ready now!)`;
+    ticketSub.textContent = `Your Premiere Inquiry Pass is ready — tap Send on WhatsApp for the fastest reply.`;
+    mailtoFallbackBtn.classList.add('hidden');
     bookingForm.classList.add('hidden');
     ticketPass.classList.remove('hidden');
+    ticketPass.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showToast('Inquiry pass ready! Sending email in background…');
+
+    const mySeq = ++activeSubmitSeq;
+    const formData = new FormData();
+    Object.entries(payload).forEach(([k, v]) => formData.append(k, v));
+
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), 12000) : null;
+
+    fetch(FORMSUBMIT_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: formData,
+      signal: controller ? controller.signal : undefined
+    })
+      .then(async (response) => {
+        const result = await response.json().catch(() => ({}));
+        if (mySeq !== activeSubmitSeq) return;
+        const msg = String(result.message || '');
+        if (/activate|confirm/i.test(msg)) {
+          ticketStatus.className = 'ticket-status is-warn';
+          ticketStatus.textContent = `! One-time setup: check ${STUDIO_CONFIG.email} (incl. Spam) and click "Activate Form".`;
+          mailtoFallbackBtn.classList.remove('hidden');
+        } else if (response.ok && (result.success === 'true' || result.success === true || !('success' in result))) {
+          ticketStatus.className = 'ticket-status is-sent';
+          ticketStatus.textContent = `✓ Emailed to ${STUDIO_CONFIG.email} · WhatsApp brief ready below`;
+          ticketSub.textContent = `Your Premiere Inquiry Pass was sent by email and is ready on WhatsApp.`;
+          showToast(`Emailed to ${STUDIO_CONFIG.email}!`);
+        } else {
+          ticketStatus.className = 'ticket-status is-warn';
+          ticketStatus.textContent = `! ${msg || 'Email service delayed.'} Use WhatsApp or Email App below.`;
+          mailtoFallbackBtn.classList.remove('hidden');
+        }
+      })
+      .catch((err) => {
+        if (mySeq !== activeSubmitSeq) return;
+        console.warn('FormSubmit background send failed:', err);
+        ticketStatus.className = 'ticket-status is-warn';
+        ticketStatus.textContent = '! Browser shield or slow network paused email. Send via WhatsApp or Email App below.';
+        mailtoFallbackBtn.classList.remove('hidden');
+      })
+      .finally(() => {
+        if (timeoutId) clearTimeout(timeoutId);
+      });
   });
 
   document.getElementById('copyTicketBtn').addEventListener('click', () => copyText(lastTicketText, 'Premiere Inquiry Pass copied!'));
