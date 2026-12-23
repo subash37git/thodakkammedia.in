@@ -1009,4 +1009,19 @@
       closeIntroModal();
     }
   });
+
+  /* ── Quick Header ↔ Footer Smooth Scroll Buttons ──────────────────── */
+  const scrollToFooterBtn = document.getElementById('scrollToFooterBtn');
+  if (scrollToFooterBtn) {
+    scrollToFooterBtn.addEventListener('click', () => {
+      const footer = document.querySelector('.site-footer');
+      if (footer) footer.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    });
+  }
+  const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+  if (scrollToTopBtn) {
+    scrollToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 })();

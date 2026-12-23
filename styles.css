@@ -2797,3 +2797,272 @@ html.lite-mode .whatsapp-float.is-right-blink::before {
   }
 }
 
+/* ══════════════════════════════════════════════════════════════════════
+   v10 — CLEAN RHYTHM, LESS BORDER CLUTTER, FAQ FIX, HEADER ↔ FOOTER
+         SCROLL BUTTONS & MOVING CINEMA MINIATURE SILHOUETTES
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Smooth anchor clearance below sticky header */
+main > section {
+  scroll-margin-top: 74px;
+}
+
+/* Tighten vertical padding & cut unnecessary harsh divider lines */
+.section {
+  padding: clamp(32px, 3.6vw, 46px) 0;
+}
+.services-section,
+.deck-section,
+.planner-section,
+.faq-section {
+  border-top: none;
+  border-bottom: none;
+}
+.section-header,
+.section-header-split {
+  margin-bottom: clamp(18px, 2.2vw, 26px);
+}
+
+/* Subtle glass elevation instead of heavy double-nested wireframe borders */
+.service-video-card {
+  border-color: rgba(217, 164, 65, 0.22);
+  background: linear-gradient(170deg, rgba(22, 18, 12, 0.94) 0%, rgba(12, 10, 7, 0.96) 100%);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+}
+.card-meta-box,
+.svc-meta-box,
+.card-includes {
+  border-color: transparent !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+}
+.about-frame {
+  border-color: rgba(217, 164, 65, 0.22);
+  padding: clamp(18px, 2.5vw, 28px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+}
+.process-step {
+  border-color: rgba(217, 164, 65, 0.18);
+  background: linear-gradient(175deg, rgba(22, 18, 12, 0.92) 0%, rgba(12, 10, 7, 0.95) 100%);
+  padding: 20px 18px;
+}
+.planner-inputs,
+.planner-summary {
+  border-color: rgba(217, 164, 65, 0.22);
+  gap: 16px;
+}
+.option-card {
+  border-color: rgba(217, 164, 65, 0.18);
+  background: rgba(255, 255, 255, 0.025);
+}
+.option-card.active {
+  border-color: var(--gold);
+  background: rgba(235, 185, 73, 0.12);
+}
+
+/* CRITICAL UX FIX: Prevent closed FAQ items from stretching to match open neighbor */
+.faq-list {
+  align-items: start;
+}
+.faq-item {
+  border-color: rgba(217, 164, 65, 0.2);
+  background: rgba(18, 15, 10, 0.88);
+}
+
+/* Cleaner, border-light Contact card layout */
+.contact-frame {
+  border-color: rgba(217, 164, 65, 0.24);
+  padding: clamp(20px, 2.8vw, 32px);
+  background: linear-gradient(160deg, rgba(19, 15, 10, 0.94) 0%, rgba(10, 8, 6, 0.96) 100%);
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.56);
+}
+.contact-frame-top {
+  border-bottom-color: rgba(217, 164, 65, 0.1);
+  padding-bottom: 12px;
+}
+.contact-frame-bottom {
+  border-top-color: rgba(217, 164, 65, 0.1);
+  padding-top: 12px;
+  margin-top: 18px;
+}
+.studio-info-item {
+  border: none;
+  background: rgba(255, 255, 255, 0.032);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.direct-card {
+  border-color: rgba(217, 164, 65, 0.2);
+  background: rgba(255, 255, 255, 0.03);
+}
+.booking-form {
+  border-color: rgba(217, 164, 65, 0.16);
+  background: rgba(255, 255, 255, 0.02);
+  padding: clamp(16px, 2vw, 22px);
+  border-radius: 16px;
+}
+/* Give desktop container comfortable edge clearance from floating icons */
+@media (min-width: 1120px) {
+  main > section > .container {
+    padding-left: clamp(24px, 4vw, 68px);
+    padding-right: clamp(24px, 4vw, 68px);
+  }
+}
+
+/* ── Header Compact Down-Arrow Button (Jump to Footer) ────────────── */
+.btn-header-scroll {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(235, 185, 73, 0.44);
+  background: rgba(235, 185, 73, 0.08);
+  color: var(--gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.btn-header-scroll:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0b0906;
+  transform: translateY(2px);
+}
+
+/* ── Footer Card Bottom Row + Back to Top Button ──────────────────── */
+.footer-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.btn-scroll-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(235, 185, 73, 0.48);
+  background: rgba(235, 185, 73, 0.1);
+  color: var(--gold-bright);
+  font-family: var(--font-label);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.btn-scroll-top:hover {
+  background: var(--gold);
+  color: #0b0906;
+  transform: translateY(-2px);
+}
+@media (max-width: 680px) {
+  .footer-card-bottom {
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* ── Moving Cinema Miniature Silhouettes (Pure GPU, Zero Lag) ─────── */
+.cinema-mini {
+  position: absolute;
+  color: rgba(235, 185, 73, 0.26);
+  filter: drop-shadow(0 0 12px rgba(235, 185, 73, 0.16));
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.cinema-mini svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mini-dolly {
+  bottom: 18%;
+  left: -10px;
+  width: 112px;
+  height: 66px;
+  animation: dollyTrackGlide 26s ease-in-out infinite alternate;
+}
+.mini-projector {
+  top: 26%;
+  left: 2%;
+  width: 74px;
+  height: 74px;
+  animation: miniFloatTiltA 17s ease-in-out infinite alternate;
+}
+.mini-softbox {
+  top: 62%;
+  right: 2%;
+  width: 68px;
+  height: 80px;
+  animation: miniFloatTiltB 19s ease-in-out infinite alternate;
+}
+.mini-slate {
+  top: 12%;
+  right: 11%;
+  width: 66px;
+  height: 56px;
+  animation: miniFloatTiltA 15s ease-in-out infinite alternate-reverse;
+}
+.mini-boom {
+  top: 46%;
+  left: 14%;
+  width: 86px;
+  height: 44px;
+  opacity: 0.55;
+  animation: miniFloatTiltB 21s ease-in-out infinite alternate;
+}
+.mini-trophy {
+  bottom: 28%;
+  right: 13%;
+  width: 56px;
+  height: 70px;
+  opacity: 0.6;
+  animation: miniFloatTiltA 16s ease-in-out infinite alternate;
+}
+.mini-frame {
+  top: 72%;
+  left: 16%;
+  width: 68px;
+  height: 50px;
+  opacity: 0.55;
+  animation: miniBreathScale 9s ease-in-out infinite alternate;
+}
+.mini-canister {
+  top: 38%;
+  right: 4%;
+  width: 58px;
+  height: 58px;
+  animation: iconSpinSlow 30s linear infinite;
+}
+
+@keyframes dollyTrackGlide {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0.45; }
+  50%  { opacity: 0.85; }
+  100% { transform: translate3d(18vw, -8px, 0); opacity: 0.5; }
+}
+@keyframes miniFloatTiltA {
+  0%   { transform: translate3d(0, 0, 0) rotate(-5deg); opacity: 0.45; }
+  50%  { opacity: 0.88; }
+  100% { transform: translate3d(14px, -24px, 0) rotate(6deg); opacity: 0.55; }
+}
+@keyframes miniFloatTiltB {
+  0%   { transform: translate3d(0, 0, 0) rotate(4deg); opacity: 0.42; }
+  50%  { opacity: 0.84; }
+  100% { transform: translate3d(-16px, -20px, 0) rotate(-6deg); opacity: 0.5; }
+}
+@keyframes miniBreathScale {
+  0%   { transform: scale(0.92) rotate(-2deg); opacity: 0.35; }
+  100% { transform: scale(1.08) rotate(2deg); opacity: 0.72; }
+}
+
+html.lite-mode .cinema-mini { display: none !important; }
+@media (max-width: 780px) {
+  .mini-dolly, .mini-boom, .mini-trophy, .mini-frame { display: none; }
+}
