@@ -275,7 +275,11 @@ a { color: inherit; text-decoration: none; }
   color: var(--ink-secondary);
   transition: color 0.2s ease;
 }
-.nav-link:hover { color: var(--gold); }
+.nav-link:hover,
+.nav-link.active { color: var(--gold); }
+.nav-link.active {
+  text-shadow: 0 0 14px rgba(235, 185, 73, 0.35);
+}
 
 .header-actions {
   display: flex;

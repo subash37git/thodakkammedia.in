@@ -1043,4 +1043,23 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
+
+  /* ── Subtle Nav Scroll-Spy (Visibility of User Position) ─────────── */
+  if ('IntersectionObserver' in window) {
+    const navLinks = Array.from(document.querySelectorAll('.main-nav .nav-link[href^="#"]'));
+    const linkMap = new Map(navLinks.map((a) => [a.getAttribute('href').slice(1), a]));
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const activeLink = linkMap.get(entry.target.id);
+        if (!activeLink) return;
+        navLinks.forEach((a) => a.classList.remove('active'));
+        activeLink.classList.add('active');
+      });
+    }, { rootMargin: '-32% 0px -56% 0px', threshold: 0 });
+    linkMap.forEach((_, id) => {
+      const sec = document.getElementById(id);
+      if (sec) spy.observe(sec);
+    });
+  }
 })();
